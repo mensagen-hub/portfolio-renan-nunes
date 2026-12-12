@@ -1,6 +1,6 @@
 # Portfólio Renan Nunes
 
-Site: https://tridenteai.github.io/portfolio-renan-nunes/ (propostas: `/proposta-b/`, `/proposta-c/`, `/proposta-d/`).
+Site: https://mensagen-hub.github.io/portfolio-renan-nunes/ (propostas: `/proposta-b/`, `/proposta-c/`, `/proposta-d/`).
 O site antigo (rnclabel.myportfolio.com) continua no ar até a versão final ser aprovada.
 
 ## Ver a prévia
@@ -30,7 +30,7 @@ Mudança completa, no computador:
 ```
 git pull
 # edite content/projetos.mjs, assets/… ou acrescente mídia em media/<case>/
-SITE_URL=https://tridenteai.github.io/portfolio-renan-nunes node build.mjs
+SITE_URL=https://mensagen-hub.github.io/portfolio-renan-nunes node build.mjs
 git add -A && git commit -m "o que mudou" && git push
 ```
 O GitHub Pages publica sozinho em 1 ou 2 minutos depois do push.
