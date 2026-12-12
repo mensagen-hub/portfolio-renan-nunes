@@ -1,6 +1,7 @@
-# Portfólio Renan Nunes — nova versão (prévia)
+# Portfólio Renan Nunes
 
-Cópia nova, separada do acervo. Nada em `R portifa/` é alterado; o site atual (myportfolio) continua no ar.
+Site: https://tridenteai.github.io/portfolio-renan-nunes/ (propostas: `/proposta-b/`, `/proposta-c/`, `/proposta-d/`).
+O site antigo (rnclabel.myportfolio.com) continua no ar até a versão final ser aprovada.
 
 ## Ver a prévia
 ```
@@ -21,6 +22,22 @@ Abra http://localhost:8080
 2. Acrescente as linhas da campanha em `_producao/media.py` (FILMS / LOOPS / STILLS / IMAGES) e rode `python3 _producao/media.py`.
 3. Copie um objeto em `content/projetos.mjs` (em `destaques` para a sequência principal, ou em `arquivo`).
 4. Rode `node build.mjs`.
+
+## Editar juntos
+Mudança simples de texto (título, ideia, ficha técnica): edite `content/projetos.mjs` direto no GitHub (ícone de lápis) e avise — as páginas precisam ser regeradas com o build.
+
+Mudança completa, no computador:
+```
+git pull
+# edite content/projetos.mjs, assets/… ou acrescente mídia em media/<case>/
+SITE_URL=https://tridenteai.github.io/portfolio-renan-nunes node build.mjs
+git add -A && git commit -m "o que mudou" && git push
+```
+O GitHub Pages publica sozinho em 1 ou 2 minutos depois do push.
+
+Brutos (vídeos baixados, Keynote extraído, originais de IA) ficam fora do repositório: as listas de origem estão em
+`_producao/tridente/lista.txt` e `_producao/adobe/lista.txt`, e `_producao/media.py` recria a mídia a partir delas e do acervo.
+Arquivo acima de 100 MB não sobe para o GitHub: comprima antes (o media.py já limita filmes a 1920 px).
 
 ## Publicar
 Qualquer hospedagem estática (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Defina o domínio antes do build
