@@ -1,0 +1,12 @@
+.DS_Store
+# brutos e baixados: ficam só na máquina (recriáveis a partir do acervo e das listas)
+_producao/_extraido/
+_producao/tridente/*
+!_producao/tridente/lista.txt
+_producao/adobe/*
+!_producao/adobe/lista.txt
+_producao/ia/
+_producao/media.log
+# cases retirados do portfólio a pedido do Renan
+media/burguer-week/
+media/consorcio-vw/
