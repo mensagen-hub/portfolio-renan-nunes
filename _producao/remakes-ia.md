@@ -44,3 +44,9 @@ Regras de execução: arquivos oficiais para logo, copo e embalagem (a IA não r
 - Ideias: skate na coleira; bolinhas de tênis na caminha de cachorro; banho na bola de futebol; bike esperando na porta com tigela de água.
 - Gerado: 4 de 4, uma tentativa cada, sem refação. **Consumido: 260 créditos** (575.484 → 575.224).
 - Arquivos: `_producao/ia/deca-var-*.jpg` (alta) e `media/decathlon/var-*.webp`. No case: bloco `kv`, selo “Releitura autoral”, título composto em código.
+
+## KVs Decathlon refeitos, com título na peça (13/12/2026)
+- Aprovado no chat: 10 imagens, Google Nano Banana 3, 16:9, 2K, 65 créditos cada = 650. Referências: KVs originais e as 4 variações, importados do site publicado.
+- Gerado: 10 de 10, uma tentativa cada, sem refação. **Consumido: 650 créditos** (575.224 → 574.574).
+- Títulos: Quando você adota um esporte, você ganha um amigo · Ele é tranquilo, mas adora uma piscina · Todo dia ele pede pra sair · Ele te espera todo dia · Ele vai virar parte da família · Ele já sabe a hora do passeio · Tem um esporte esperando por você · Amor à primeira quicada · Atendimento especializado pro seu novo amigo · Um amigo que adora água.
+- Arquivos: `_producao/ia/deca-kv2-*.jpg` (alta) e `media/decathlon/kv2-*.webp`. Substituem as variações `var-*` e o bloco `kv` com título em código (removido do build e do CSS).

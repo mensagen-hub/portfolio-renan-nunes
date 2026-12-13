@@ -403,16 +403,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pg-b .contato { border-top: 1px solid rgba(22,20,18,.2); }
 @media (max-width: 760px) { .g-destaques { grid-template-columns: 1fr; } .g-destaques li:first-child { grid-row: auto; } .g-destaques li:first-child .g-card__midia { min-height: 0; aspect-ratio: 16 / 10; height: auto; } }
 
-/* ---------- variações de KV (título composto em código, como no layout original) ---------- */
-.b-kv__grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(.5rem, 1.2vw, 1rem); }
-@media (max-width: 640px) { .b-kv__grade { grid-template-columns: 1fr; } }
-.kv-var { position: relative; overflow: hidden; container-type: inline-size; }
-.kv-var img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.kv-var__titulo { position: absolute; left: 4cqi; bottom: 9cqi; margin: 0; display: grid; transform: rotate(-6deg); transform-origin: left bottom;
-  font-weight: 900; font-stretch: 85%; font-style: oblique 10deg; text-transform: uppercase; line-height: .95; font-size: 5.4cqi; letter-spacing: -.01em; }
-.kv-var__titulo span { justify-self: start; padding: .08em .3em; background: rgba(10,10,10,.82); color: #fff; }
-.kv-var__titulo span + span { color: #39b4ff; }
-.kv-var__nome { position: absolute; top: .8rem; right: .8rem; background: rgba(0,0,0,.55); color: #fff; padding: .35rem .55rem; border-radius: 3px; }
 
 /* ---------- proposta C: índice tipográfico. Preto, só nomes; a cor da campanha acende ao apontar ---------- */
 .pg-c { --papel: #f2f0ec; background: #0a0a0a; }
