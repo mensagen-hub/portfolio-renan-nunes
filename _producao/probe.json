@@ -298,5 +298,40 @@
   "w": 1080,
   "h": 1080,
   "d": 134
+ },
+ "media/ecourbis/monstro.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 30
+ },
+ "media/hcor/youtube.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 33
+ },
+ "media/continental/manifesto.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 113
+ },
+ "media/green-place/manifesto.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 85
+ },
+ "media/electrolux-instala/renovam.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 30
+ },
+ "media/ciee/engenheiros.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 15
+ },
+ "media/unidas/sessentao.mp4": {
+  "w": 1080,
+  "h": 1080,
+  "d": 41
  }
 }
