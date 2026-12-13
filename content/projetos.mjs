@@ -18,7 +18,7 @@ export const pessoa = {
     ['Prêmio Caio', '7 prêmios em live marketing'],
     ['Maio Amarelo', 'Ouro com a Thinkseg'],
   ],
-  marcas: 'Banco Daycoval, Santander, Embracon, Consórcio Volkswagen, MAN Latin America, AXA Seguros, Thinkseg, Epson, Hasbro, SKY, Chilli Beans, Giraffas e Marba',
+  marcas: 'Vivo, Electrolux, Embracon, Banco Daycoval, Starbucks, Chilli Beans, Hasbro, SKY, Epson, AccorHotels, Roku, Decathlon, Drogasil, Droga Raia, Giraffas, Tele Sena e Deel',
 }
 
 // Abertura da home: cortes no movimento. Tempos batem com hero() em _producao/media.py.
@@ -406,29 +406,6 @@ export const arquivo = [
       { t: 'grid', cols: 3, items: ['happy-christmas.webp', 'one-for-you.webp', 'buy-1-get-2.webp'] },
       { t: 'grid', cols: 2, items: ['buy-1.webp', 'casal.webp'], legenda: 'Stories e feed: buy 1, get 2.' },
     ], ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Chilli Beans']] },
-  { slug: 'skala', capaTexto: true, cliente: 'Skala Brasil', titulo: 'Have a #BrazilHairDay, everyday', formato: 'Campanha · Mídia · Social', cor: '#e2187a', capa: 'praia.webp', loop: 'loop',
-    ideia: 'A marca brasileira de cuidado com cachos chegando lá fora com o que tem de mais brasileiro: feira, fruta, rua colorida e cabelo solto. Todo dia é um #BrazilHairDay.',
-    execucao: 'Fotografia de gente real em cenários do Brasil, os potes como personagens no meio das frutas e uma paleta saturada que muda de linha para linha (Mais Cachos, Fruitastic, Rosemary). Peças de mídia, lançamentos e making of para social.',
-    papel: null, confirmar: ['Ano, função e ficha técnica'],
-    filmes: [{ id: 'making-of', titulo: 'Making of', nota: null }, { id: 'catarina', titulo: 'Bastidores com Catarina', nota: null }],
-    blocos: [
-      { t: 'celular', items: ['brazil-hair-day.webp', 'praia.webp'], legenda: 'Campanha de mídia 2025.' },
-      { t: 'grid', cols: 2, items: ['brillo.webp', 'repair.webp'], legenda: 'KV 2026: uma palavra por benefício, a rua como cenário.' },
-      { t: 'grid', cols: 3, items: ['mercado.webp', 'frutas.webp', 'mood.webp'] },
-      { t: 'grid', cols: 3, items: ['amigas.webp', 'watermelon.webp', 'cocoa.webp'] },
-      { t: 'grid', cols: 3, items: ['turma.webp', 'panquecas.webp', 'fogos.webp'] },
-      { t: 'grid', cols: 2, items: ['dia-de-muertos.webp', 'sabores.webp'] },
-    ], ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Skala Brasil']] },
-  { slug: 'stara', capaTexto: true, cliente: 'Stara Consórcio', titulo: 'Quem planeja colhe', formato: 'Campanha · Incentivo · Social', cor: '#f26b1d', capa: 'quem-planeja.webp',
-    ideia: 'Consórcio de máquinas agrícolas vendido com a lógica do campo: quem planeja colhe. Para a força de vendas, a mesma ideia virou viagem: quem vende mais embarca no cruzeiro dos campeões.',
-    execucao: 'Laranja Stara, máquina em primeiro plano e o produtor como protagonista. Na campanha de incentivo, “Campeões a bordo” e “Campeões do Caribe” trocam a lavoura pelo mar, com selo próprio e linguagem de cartão de embarque.',
-    papel: null, confirmar: ['Ano, função e ficha técnica'],
-    filmes: [{ id: 'no-campo', titulo: 'No campo, cada decisão tem seu tempo', nota: null }],
-    blocos: [
-      { t: 'full', src: 'quem-planeja.webp' },
-      { t: 'grid', cols: 3, items: ['sinal-verde.webp', 'dia-do-cliente.webp', 'mascote.webp'], legenda: 'Sinal Verde, Dia do Cliente e o mascote da Stara.' },
-      { t: 'grid', cols: 3, items: ['quem-planeja-colhe.webp', 'caribe.webp', 'punta-cana.webp'], legenda: 'Campanha de incentivo: Campeões a bordo e Campeões no Caribe.' },
-    ], ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Stara Consórcio']] },
   { slug: 'ciee', capaTexto: true, cliente: 'CIEE', titulo: 'Tem dedo de engenheiro em tudo', formato: 'Campanha · Mídia', cor: '#10284a', capa: 'aeroespacial.webp',
     ideia: 'Para atrair jovens para a engenharia, a campanha mostra onde a profissão já está: da caneta ao foguete, da ponte estaiada à colonização de Marte. Tem dedo de engenheiro em tudo.',
     execucao: 'Retratos de estudantes com ícones em laranja que viram o “dedo” do engenheiro, títulos em caixa alta condensada e cenários de futuro: astronauta, planeta, ponte ao pôr do sol.',
