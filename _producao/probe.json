@@ -213,5 +213,60 @@
   "w": 1080,
   "h": 1080,
   "d": 19
+ },
+ "media/giraffas/mood.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 13
+ },
+ "media/banco-daycoval/institucional.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 88
+ },
+ "media/banco-daycoval/conta-global.mp4": {
+  "w": 1176,
+  "h": 672,
+  "d": 30
+ },
+ "media/ekko/manifesto.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 95
+ },
+ "media/electrolux-instala/piso-teto.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 66
+ },
+ "media/electrolux-instala/em-acao.mp4": {
+  "w": 1080,
+  "h": 1920,
+  "d": 51
+ },
+ "media/electrolux-instala/viagem.mp4": {
+  "w": 1080,
+  "h": 1920,
+  "d": 69
+ },
+ "media/skala/making-of.mp4": {
+  "w": 1080,
+  "h": 1920,
+  "d": 46
+ },
+ "media/skala/catarina.mp4": {
+  "w": 1080,
+  "h": 1920,
+  "d": 13
+ },
+ "media/stara/no-campo.mp4": {
+  "w": 1080,
+  "h": 1920,
+  "d": 31
+ },
+ "media/eqi/legado.mp4": {
+  "w": 1080,
+  "h": 2560,
+  "d": 10
  }
 }
