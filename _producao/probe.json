@@ -268,5 +268,30 @@
   "w": 1080,
   "h": 2560,
   "d": 10
+ },
+ "media/electrolux-instala/app.mp4": {
+  "w": 1080,
+  "h": 1080,
+  "d": 24
+ },
+ "media/gmaxi/expo-revestir.mp4": {
+  "w": 1080,
+  "h": 1080,
+  "d": 20
+ },
+ "media/mercado-livre/venha-crescer.mp4": {
+  "w": 1080,
+  "h": 1080,
+  "d": 10
+ },
+ "media/embracon-mascote/filme.mp4": {
+  "w": 1080,
+  "h": 1080,
+  "d": 134
+ },
+ "media/banco-daycoval/maravilhas.mp4": {
+  "w": 1080,
+  "h": 1440,
+  "d": 17
  }
 }
