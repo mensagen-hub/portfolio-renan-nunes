@@ -159,12 +159,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 760px) { .compara--scroll { width: 92vw; top: 42%; } }
 .compara--arrasta input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
 
-/* 07 padrão — o loop de cores da campanha toma a tela, as peças pulam */
-.cena--padrao .peca { width: 30vw; aspect-ratio: 16/9; border-radius: 6px; --e: clamp(0, calc((var(--p) - .2 - var(--i) * .08) * 7), 1); opacity: var(--e); transform: translateY(calc((1 - var(--e)) * 40vh)) rotate(var(--r)); }
-.cena--padrao .peca--0 { --i: 0; --r: -3deg; left: 4vw; top: 16vh; } .cena--padrao .peca--1 { --i: 1; --r: 2deg; right: 4vw; top: 14vh; }
-.cena--padrao .peca--2 { --i: 2; --r: 2deg; right: 8vw; bottom: 12vh; } .cena--padrao .peca--3 { --i: 3; --r: -2deg; left: 36vw; top: 40vh; }
-.cena--padrao .cena__titulo { background: var(--cor); padding: 1rem 1.2rem; border-radius: 6px; }
-@media (max-width: 760px) { .cena--padrao .peca { width: 62vw; } .cena--padrao .peca--1 { top: 34vh; } .cena--padrao .peca--2, .cena--padrao .peca--3 { display: none; } }
+/* 07 padrão — o filme toma a tela sozinho; depois a cor da campanha baixa o volume dele e as peças entram em grade, sem cobrir o título */
+.cena--padrao .cena__palco { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); gap: clamp(.75rem, 1.8vw, 1.6rem); padding: 7.4rem var(--m) var(--m); }
+.cena--padrao .cena__cortina { z-index: 1; opacity: calc(clamp(0, calc((var(--p) - .22) * 7), 1) * .94); }
+/* largura presa também à altura da tela: em janela baixa as peças encolhem em vez de subir no título */
+.cena--padrao .peca { position: relative; width: min(100%, 44.4svh); aspect-ratio: 16/9; border-radius: 6px; --e: clamp(0, calc((var(--p) - .28 - var(--i) * .07) * 7), 1); opacity: var(--e); transform: translateY(calc((1 - var(--e)) * 40vh)) rotate(var(--r)); }
+.cena--padrao .peca--0 { --i: 0; --r: -1.5deg; justify-self: start; } .cena--padrao .peca--1 { --i: 1; --r: 1deg; justify-self: center; }
+.cena--padrao .peca--2 { --i: 2; --r: -1deg; justify-self: end; } .cena--padrao .peca--3 { --i: 3; --r: 1.5deg; grid-area: 2 / 3; align-self: end; justify-self: end; }
+.cena--padrao .cena__titulo { --t: clamp(0, calc((var(--p) - .56) * 5), 1); position: relative; left: auto; bottom: auto; grid-area: 2 / 1 / auto / 3; align-self: end; justify-self: start; max-width: 100%; text-shadow: none; opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 2rem)); }
+.cena--padrao .cena__titulo h2 { font-size: clamp(3rem, min(8.5vw, 12.5svh), 8.5rem); }
+@media (max-height: 660px) and (min-width: 761px) { .cena--padrao .cena__frase { display: none; } .cena--padrao .cena__titulo h2 { margin-bottom: 1rem; } }
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {  /* tablet em pé: quatro peças em 2×2, título embaixo */
+  .cena--padrao .cena__palco { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr); }
+  .cena--padrao .peca { width: 100%; } .cena--padrao .peca--3 { grid-area: auto; align-self: auto; }
+  .cena--padrao .cena__titulo { grid-area: 3 / 1 / auto / -1; }
+}
+@media (max-width: 760px) {  /* celular: duas peças grandes em zigue-zague valem mais que quatro miniaturas */
+  .cena--padrao .cena__palco { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); gap: .7rem; padding-top: 6.6rem; }
+  .cena--padrao .peca { width: min(100%, 39.1svh); }
+  .cena--padrao .peca--1 { justify-self: end; } .cena--padrao .peca--2, .cena--padrao .peca--3 { display: none; }
+  .cena--padrao .cena__titulo { grid-area: 3 / 1; }
+}
 
 /* 08 leitura — a peça fica quieta para ser lida */
 .cena--leitura { height: 200vh; }
