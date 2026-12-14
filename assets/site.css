@@ -183,6 +183,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .arquivo__topo { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #3a3530; padding-bottom: 1rem; margin-bottom: 1.5rem; }
 .arquivo h2, .sobre h2 { margin: 0; font-weight: 900; font-stretch: 62%; text-transform: uppercase; font-size: clamp(3rem, 8vw, 7rem); line-height: .9; }
 .arquivo__grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2rem 1rem; }
+@media (max-width: 640px) { .arquivo__grade { grid-template-columns: 1fr 1fr; gap: 1.5rem .75rem; } }  /* 38 trabalhos em coluna única viram rolagem sem fim no celular */
 .arquivo__grade a { text-decoration: none; display: grid; gap: .25rem; }
 .arquivo__grade img { aspect-ratio: 4/3; width: 100%; object-fit: cover; margin-bottom: .55rem; background: var(--cor); transition: transform .4s; }
 .arquivo__grade a:hover img { transform: scale(.97); }
@@ -266,7 +267,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .b-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: clamp(.5rem, 1.2vw, 1rem); }
 .b-grid img { width: 100%; height: 100%; object-fit: cover; }
 .b-grid figcaption { grid-column: 1 / -1; }
-@media (max-width: 640px) { .b-grid { grid-template-columns: repeat(min(var(--cols), 2), 1fr); } }
+@media (max-width: 640px) {
+  .b-grid { grid-template-columns: repeat(min(var(--cols), 2), 1fr); }
+  .b-grid > img:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }  /* a peça que sobra ocupa a linha, não fica órfã ao lado de um vazio */
+}
 .b-strip { overflow: hidden; }
 .b-strip__trilho { display: flex; gap: 1rem; width: max-content; transform: translateX(calc(var(--p, 0) * -1 * (100% - 100vw + 2 * var(--m)))); }
 .b-strip img { height: min(38vw, 60svh); width: auto; }

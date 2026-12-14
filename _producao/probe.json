@@ -2803,5 +2803,375 @@
   "w": 1920,
   "h": 1080,
   "d": null
+ },
+ "media/jsl/kv-lugar.webp": {
+  "w": 2000,
+  "h": 1116,
+  "d": null
+ },
+ "media/daycoval-fgts/kv.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/impulso.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/mercado-livre/kv-1.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/claro/kv-essencia.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/kv-a.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/orizon/kv.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/embracon-contemplou/exige.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/amb/genero.webp": {
+  "w": 1890,
+  "h": 1064,
+  "d": null
+ },
+ "media/sistenge/uti.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/aiwa/kv.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/jsl/kv-pessoas.webp": {
+  "w": 2000,
+  "h": 1116,
+  "d": null
+ },
+ "media/jsl/kv-vida.webp": {
+  "w": 2000,
+  "h": 1116,
+  "d": null
+ },
+ "media/jsl/lapis-estrada.webp": {
+  "w": 1672,
+  "h": 942,
+  "d": null
+ },
+ "media/jsl/lapis-floresta.webp": {
+  "w": 1672,
+  "h": 942,
+  "d": null
+ },
+ "media/jsl/cd.webp": {
+  "w": 1672,
+  "h": 942,
+  "d": null
+ },
+ "media/jsl/torre.webp": {
+  "w": 1672,
+  "h": 942,
+  "d": null
+ },
+ "media/jsl/conversa.webp": {
+  "w": 1672,
+  "h": 942,
+  "d": null
+ },
+ "media/jsl/lapis-mesa.webp": {
+  "w": 1672,
+  "h": 942,
+  "d": null
+ },
+ "media/jsl/rolamento.webp": {
+  "w": 1672,
+  "h": 942,
+  "d": null
+ },
+ "media/jsl/mochila.webp": {
+  "w": 1672,
+  "h": 942,
+  "d": null
+ },
+ "media/daycoval-fgts/tranquilidade.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/daycoval-fgts/melhor-hora.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/daycoval-fgts/bolso.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/daycoval-fgts/obra.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/daycoval-fgts/metro.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/daycoval-fgts/sorriso.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/daycoval-fgts/post.webp": {
+  "w": 1080,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/futuro.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/movida.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/jsl.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/vamos.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/csinfra.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/ciclus.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/movida-sim.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/vamos-sim.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/simpar/movida-impulsionando.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/mercado-livre/aprendem.webp": {
+  "w": 1080,
+  "h": 1350,
+  "d": null
+ },
+ "media/mercado-livre/se-adaptam.webp": {
+  "w": 1080,
+  "h": 1350,
+  "d": null
+ },
+ "media/mercado-livre/se-apoiam.webp": {
+  "w": 1080,
+  "h": 1350,
+  "d": null
+ },
+ "media/mercado-livre/constroem.webp": {
+  "w": 1080,
+  "h": 1350,
+  "d": null
+ },
+ "media/mercado-livre/kv-2.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/mercado-livre/o-que-e-meli.webp": {
+  "w": 1080,
+  "h": 1350,
+  "d": null
+ },
+ "media/mercado-livre/pode-chamar-meli.webp": {
+  "w": 1080,
+  "h": 1350,
+  "d": null
+ },
+ "media/mercado-livre/pode-chamar-mercado-livre.webp": {
+  "w": 1080,
+  "h": 1350,
+  "d": null
+ },
+ "media/mercado-livre/feito-por-pessoas.webp": {
+  "w": 1080,
+  "h": 1350,
+  "d": null
+ },
+ "media/claro/kv-estrategia.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/claro/kv-x.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/claro/kv-trio.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/claro/chinelo-mochila.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/claro/caderno.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/claro/garrafa-camiseta.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/claro/bone.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/claro/save-the-date.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/kv-b.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/kv-c.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/e-se-1.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/e-se-2.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/e-se-3.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/post-assessor.webp": {
+  "w": 1080,
+  "h": 1440,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/post-estagio.webp": {
+  "w": 1080,
+  "h": 1440,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/post-ti.webp": {
+  "w": 1080,
+  "h": 1440,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/news.webp": {
+  "w": 1200,
+  "h": 770,
+  "d": null
+ },
+ "media/eqi-ponto-de-virada/news-verde.webp": {
+  "w": 1200,
+  "h": 770,
+  "d": null
+ },
+ "media/orizon/bradesco-kv.webp": {
+  "w": 1200,
+  "h": 628,
+  "d": null
+ },
+ "media/orizon/bradesco.webp": {
+  "w": 1200,
+  "h": 628,
+  "d": null
+ },
+ "media/orizon/decisoes.webp": {
+  "w": 1080,
+  "h": 1920,
+  "d": null
+ },
+ "media/orizon/processos.webp": {
+  "w": 1080,
+  "h": 1920,
+  "d": null
+ },
+ "media/orizon/gestao.webp": {
+  "w": 1080,
+  "h": 1920,
+  "d": null
+ },
+ "media/embracon-contemplou/caio.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/embracon-contemplou/contemplou.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
+ },
+ "media/amb/financeira.webp": {
+  "w": 1890,
+  "h": 1064,
+  "d": null
+ },
+ "media/amb/sustentabilidade.webp": {
+  "w": 1890,
+  "h": 1064,
+  "d": null
+ },
+ "media/sistenge/usp.webp": {
+  "w": 1920,
+  "h": 1080,
+  "d": null
  }
 }
