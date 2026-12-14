@@ -127,11 +127,13 @@ function home() {
 </section>`
   const sobre = `<section class="sobre" id="sobre">
   <p class="sobre__lema">Ideia que cabe <em>numa frase.</em><br>Execução que aguenta <em>ser vista de perto.</em></p>
-  <p class="mono">Sobre</p>
+  <div class="sobre__lado"><p class="mono">Sobre</p><img class="sobre__foto" src="media/sobre/retrato.webp" alt="Retrato de Renan Nunes" loading="lazy" width="747" height="751"></div>
   <div class="sobre__texto">
-    <p>Sou diretor de arte e head de criação, com 22 anos de publicidade. Passei por ${P.agencias.slice(1).join(', ')} e, mais recentemente, pela Tridente.ag, onde liderei a equipe criativa. Na TED Live Marketing, coordenei um time de 15 pessoas criando experiências de marca.</p>
+    <p>Sou diretor de arte e head de criação, com 22 anos de publicidade. Passei por ${P.agencias.slice(1).join(', ')} e, mais recentemente, pela Tridente.ag, onde liderei a equipe criativa. Na TED Live Marketing, coordenei um time de 15 pessoas criando experiências que aproximam marcas e pessoas.</p>
+    <p>Junto criatividade, planejamento, estratégia e liderança de time para transformar ideia em resultado.</p>
+    <p>No caminho vieram um Bronze em Outdoor em Cannes, 7 prêmios Caio em live marketing e o Ouro no Maio Amarelo, com a campanha de trânsito seguro da Fenaseg para a startup Thinkseg, à frente de marcas como Uber e Bradesco.</p>
     <p>Trabalhei para ${P.marcas}.</p>
-    <p>Pai do Raví.</p>
+    <p>Pai do Raví, a melhor conquista da minha vida.</p>
   </div>
 </section>`
   const html = head(b, { titulo: `${P.nome} — ${P.funcao}`, desc: `${P.funcao}. ${P.linha}`, img: 'media/abertura/hero-poster.jpg', url: '' }) +

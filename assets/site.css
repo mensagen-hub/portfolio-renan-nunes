@@ -193,6 +193,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .contato__links a > span { font-size: .55em; vertical-align: .35em; margin-left: .15em; }
 .sobre__texto { font: 400 clamp(1.35rem, 2.2vw, 1.9rem)/1.25 var(--serif); max-width: 46rem; }
 .sobre__texto p { margin: 0 0 1em; }
+.sobre__lado p { margin: 0 0 1.5rem; }
+.sobre__foto { display: block; width: 100%; max-width: 22rem; height: auto; filter: grayscale(1); }
 @media (max-width: 760px) { .sobre { grid-template-columns: 1fr; } }
 .contato { background: var(--papel); color: var(--tinta-papel); padding: clamp(4rem, 12vh, 8rem) var(--m) 2rem; }
 .contato h2 { margin: .5rem 0 clamp(2rem, 6vh, 4rem); font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: .82; letter-spacing: -.02em; font-size: clamp(4rem, 15vw, 15rem); }

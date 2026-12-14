@@ -18,7 +18,7 @@ export const pessoa = {
     ['Prêmio Caio', '7 prêmios em live marketing'],
     ['Maio Amarelo', 'Ouro com a Thinkseg'],
   ],
-  marcas: 'Vivo, Electrolux, Embracon, Banco Daycoval, Starbucks, Chilli Beans, Hasbro, SKY, Epson, AccorHotels, Roku, Decathlon, Drogasil, Droga Raia, Giraffas, Tele Sena e Deel',
+  marcas: 'Roku, Consórcio Volkswagen, Giraffas, Embracon, Starbucks, Vivo, Electrolux, Banco Daycoval, Banco Santander, AccorHotels, Epson, Hasbro, SKY, Chilli Beans, MAN Latin America, AXA Seguros, Thinkseg, Decathlon, Drogasil, Droga Raia, Marba, Tele Sena e Deel',
 }
 
 // Abertura da home: cortes no movimento. Tempos batem com hero() em _producao/media.py.
