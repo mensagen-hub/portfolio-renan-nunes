@@ -418,5 +418,15 @@
   "w": 1920,
   "h": 1080,
   "d": 35
+ },
+ "media/consorcio-vw/50-anos.mp4": {
+  "w": 720,
+  "h": 1280,
+  "d": 33
+ },
+ "media/consorcio-vw/blue-friday-chamando.mp4": {
+  "w": 720,
+  "h": 1280,
+  "d": 41
  }
 }
