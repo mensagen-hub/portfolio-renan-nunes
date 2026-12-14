@@ -117,7 +117,7 @@ function home() {
 </section>
 <script>window.ABERTURA=${JSON.stringify(abertura)}</script>`
   const manifesto = `<section class="manifesto" id="manifesto" data-strip>
-  <p class="manifesto__frase">${acende('Ideia simples, imagem que fica.', 'Vinte e dois anos criando filmes, personagens, eventos e campanhas para marcas que querem ser lembradas, não só vistas.')}</p>
+  <p class="manifesto__frase">${acende('Uma ideia clara. Uma imagem que não sai da cabeça.', 'Há vinte e dois anos transformo ideias em filmes, personagens, eventos e campanhas, para marcas como Roku, Volkswagen, Giraffas, Embracon e Starbucks.')}</p>
   <dl class="manifesto__premios">${P.premios.map(([a, b]) => `<div><dt class="mono">${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
   <p class="mono manifesto__agencias">${P.agencias.join(' · ')}</p>
 </section>`
@@ -205,7 +205,7 @@ function propostaB() {
     `<body class="pg-b">${topo(b)}<main>
   <p class="b-aviso mono">Proposta B · galeria — <a href="${b}${IDX || 'index.html'}">ver proposta A (montagem)</a> · <a href="${b}proposta-c/${IDX}">C (índice)</a></p>
   <section class="b-abre">
-    <h1>Ideia simples, <em>imagem que fica.</em></h1>
+    <h1>Uma ideia clara. <em>Uma imagem que não sai da cabeça.</em></h1>
     <div class="b-abre__lado"><p>${P.funcao}. ${P.linha}</p>
       <dl>${P.premios.map(([a, x]) => `<div><dt class="mono">${a}</dt><dd>${x}</dd></div>`).join('')}</dl>
       <p class="hero__ctas"><a class="cta cta--escuro" href="#trabalhos">Ver trabalhos ↓</a><a class="cta" href="https://wa.me/${P.whatsapp}" target="_blank" rel="noopener">WhatsApp ↗</a></p></div>
