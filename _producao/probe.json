@@ -333,5 +333,20 @@
   "w": 1080,
   "h": 1080,
   "d": 41
+ },
+ "media/tele-sena/larissa-case.mp4": {
+  "w": 1280,
+  "h": 720,
+  "d": 60
+ },
+ "media/ecourbis/institucional.mp4": {
+  "w": 1280,
+  "h": 720,
+  "d": 30
+ },
+ "media/eqi/cirque.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 60
  }
 }
