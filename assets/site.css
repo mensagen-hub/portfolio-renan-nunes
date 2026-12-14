@@ -86,18 +86,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .peca { position: absolute; z-index: 3; object-fit: cover; box-shadow: 0 1.5rem 3rem rgba(0,0,0,.35); opacity: var(--q); }
 .cena .cena__titulo, .cena .slate { text-shadow: 0 1px 18px rgba(0,0,0,.25); }
 
-/* 01 reveal — o filme em tela cheia recua e revela as peças da campanha */
-.cena--reveal .cena__video { transform: scale(calc(1 - var(--q) * .46)) translateY(calc(var(--q) * -6%)); border-radius: calc(var(--q) * 6px); }
-.cena--reveal .peca { width: 24vw; aspect-ratio: 4/3; }
-.cena--reveal .peca--0 { left: 3vw; top: 18vh; transform: translateX(calc((1 - var(--q)) * -60vw)) rotate(-2deg); }
-.cena--reveal .peca--1 { right: 3vw; top: 14vh; transform: translateX(calc((1 - var(--q)) * 60vw)) rotate(2deg); }
-.cena--reveal .peca--2 { right: 5vw; bottom: 9vh; transform: translateY(calc((1 - var(--q)) * 60vh)) rotate(-1.5deg); }
-.cena--reveal .peca--3 { left: 40vw; top: 4vh; width: 18vw; transform: translateY(calc((1 - var(--q)) * -60vh)); }
-@media (max-width: 760px) {
-  .cena--reveal .cena__video { transform: scale(calc(1 - var(--q) * .3)) translateY(calc(var(--q) * -14%)); }
-  .cena--reveal .peca { width: 44vw; }
-  .cena--reveal .peca--0 { top: 10vh; } .cena--reveal .peca--1 { top: 30vh; } .cena--reveal .peca--2 { display: none; } .cena--reveal .peca--3 { display: none; }
+/* 01 reveal — o filme em tela cheia recua para uma janela à direita; o título fica à esquerda na cor lisa e as peças fazem fila embaixo do filme */
+.cena--reveal .cena__palco { --g: clamp(.6rem, 1.2vw, 1rem); display: grid; gap: var(--g); padding: 7.4rem var(--m) var(--m);
+  /* a janela do filme é metade do palco: 50% da área útil + uma margem; as quatro colunas das peças somam essa largura */
+  grid-template-columns: minmax(0, 1fr) repeat(4, calc((50% + var(--m) - 3 * var(--g)) / 4)); grid-template-rows: 50svh minmax(0, 1fr); }
+.cena--reveal .cena__video { transform-origin: 100% 0; transform: translate(calc(var(--q) * -1 * var(--m)), calc(var(--q) * 7.4rem)) scale(calc(1 - var(--q) * .5)); border-radius: calc(var(--q) * 12px); }
+.cena--reveal .peca { position: relative; grid-row: 2; align-self: start; width: min(100%, calc((50svh - 7.4rem - var(--m) - var(--g)) * 1.333)); aspect-ratio: 4/3; border-radius: 4px;
+  --e: clamp(0, calc((var(--p) - .6 - var(--i) * .04) * 7), 1); opacity: var(--e); transform: translateY(calc((1 - var(--e)) * 30vh)); }
+.cena--reveal .peca--0 { --i: 0; grid-column: 2; } .cena--reveal .peca--1 { --i: 1; grid-column: 3; } .cena--reveal .peca--2 { --i: 2; grid-column: 4; } .cena--reveal .peca--3 { --i: 3; grid-column: 5; }
+.cena--reveal .cena__titulo { --t: clamp(0, calc((var(--p) - .62) * 5), 1); position: relative; left: auto; bottom: auto; grid-area: 1 / 1 / 3 / 2; align-self: end; max-width: 100%; padding-right: clamp(.5rem, 2.5vw, 2.5rem); text-shadow: none; opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 2rem)); }
+.cena--reveal .cena__titulo h2 { font-size: clamp(2.6rem, min(7.4vw, 15svh), 8.5rem); }
+@media (max-height: 480px) and (min-width: 761px) { .cena--reveal .peca, .cena--reveal .cena__frase { display: none; } .cena--reveal .cena__titulo h2 { margin-bottom: 1rem; } }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {  /* em pé: janela do filme à esquerda, duas peças empilhadas ao lado, título embaixo */
+  /* --k: fração do palco que a janela do filme ocupa; as duas linhas das peças somam a altura dela */
+  .cena--reveal .cena__palco { --g: .7rem; --k: .4; padding-top: 6.6rem; grid-template-columns: calc(var(--k) * (100% + 2 * var(--m))) minmax(0, 1fr); grid-template-rows: repeat(2, calc((var(--k) * 100svh - var(--g)) / 2)) minmax(0, 1fr); }
+  .cena--reveal .cena__video { transform-origin: 0 0; transform: translate(calc(var(--q) * var(--m)), calc(var(--q) * 6.6rem)) scale(calc(1 - var(--q) * (1 - var(--k)))); }
+  /* entram pelo lado: de baixo atravessariam o título */
+  .cena--reveal .peca { grid-column: 2; width: min(100%, calc((var(--k) * 100svh - var(--g)) / 2 * 1.333)); transform: translateX(calc((1 - var(--e)) * 40vw)); }
+  .cena--reveal .peca--0 { grid-row: 1; } .cena--reveal .peca--1 { grid-row: 2; align-self: end; } .cena--reveal .peca--2, .cena--reveal .peca--3 { display: none; }
+  .cena--reveal .cena__titulo { grid-area: 3 / 1 / 4 / -1; padding-right: 0; }
+  .cena--reveal .cena__titulo h2 { font-size: clamp(2.4rem, min(11vw, 7svh), 5rem); }
 }
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) { .cena--reveal .cena__palco { --k: .5; } .cena--reveal .cena__titulo h2 { font-size: clamp(3rem, min(11vw, 9svh), 8.5rem); } }
 
 /* 02 desatura — o preto e branco do jogo cede ao amarelo da camisa */
 .cena--desatura .cena__video { filter: grayscale(calc(1 - var(--q))) contrast(calc(1.15 - var(--q) * .15)); }
