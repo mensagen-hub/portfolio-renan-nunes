@@ -117,7 +117,7 @@ function home() {
 </section>
 <script>window.ABERTURA=${JSON.stringify(abertura)}</script>`
   const manifesto = `<section class="manifesto" id="manifesto" data-strip>
-  <p class="manifesto__frase">${acende('Ideia simples, imagem que fica.', 'Vinte e dois anos dirigindo filmes, personagens, eventos e campanhas para marcas que precisavam ser lembradas.')}</p>
+  <p class="manifesto__frase">${acende('Ideia simples, imagem que fica.', 'Vinte e dois anos criando filmes, personagens, eventos e campanhas para marcas que querem ser lembradas, não só vistas.')}</p>
   <dl class="manifesto__premios">${P.premios.map(([a, b]) => `<div><dt class="mono">${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
   <p class="mono manifesto__agencias">${P.agencias.join(' · ')}</p>
 </section>`

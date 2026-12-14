@@ -348,5 +348,75 @@
   "w": 1920,
   "h": 1080,
   "d": 60
+ },
+ "media/consorcio-vw/vire-a-chave.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 33
+ },
+ "media/consorcio-vw/vire-a-chave-2.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 31
+ },
+ "media/consorcio-vw/spot-galvao.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 30
+ },
+ "media/tele-sena-larissa/larissa-case.mp4": {
+  "w": 1280,
+  "h": 720,
+  "d": 60
+ },
+ "media/tele-sena-larissa/larissa-clipe.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 60
+ },
+ "media/tele-sena-larissa/larissa-grafite.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 30
+ },
+ "media/tele-sena-larissa/larissa-porquinho.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 30
+ },
+ "media/tele-sena-larissa/larissa-garagem.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 30
+ },
+ "media/embracon-querer-e-poder/filme.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 15
+ },
+ "media/tele-sena-zeca/natal-2019.mp4": {
+  "w": 1280,
+  "h": 720,
+  "d": 30
+ },
+ "media/multi/lancamento.mp4": {
+  "w": 1280,
+  "h": 720,
+  "d": 61
+ },
+ "media/embracon-cafu/cafu.mp4": {
+  "w": 1280,
+  "h": 720,
+  "d": 30
+ },
+ "media/embracon-cafu/cafu-15.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 15
+ },
+ "media/electrolux-lava-loucas/filme.mp4": {
+  "w": 1920,
+  "h": 1080,
+  "d": 35
  }
 }
