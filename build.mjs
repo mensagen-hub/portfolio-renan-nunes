@@ -20,6 +20,7 @@ function probe(path) {
 }
 const dur = s => `${Math.floor(s / 60)}:${pad(s % 60)}`
 const checa = p => { if (!existsSync(p)) console.warn('faltando', p); return p }
+const dim = p => { const d = probe(p); return d.w ? ` width="${d.w}" height="${d.h}"` : '' }
 
 // ---------- partes comuns ----------
 const head = (b, { titulo, desc, img, url }) => `<!doctype html>
@@ -35,6 +36,7 @@ ${SITE ? `<meta property="og:url" content="${SITE}/${url}">` : ''}<meta name="tw
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="${b}assets/logo-r.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${b}assets/site.css">
+<script>document.documentElement.classList.add('js'); addEventListener('pagereveal', e => e.viewTransition?.ready.catch(() => {}))</script>
 </head>`
 
 // monograma R (redesenhado em vetor a partir da capa do R_.key); inline para herdar a cor do texto
@@ -63,7 +65,7 @@ const tintaDe = c => {
 const CATS = [['filme', 'Filmes', /filme|anima/i], ['kv', 'Key visual', /key visual|campanha|ponto de venda|editorial/i], ['social', 'Social', /social|conteúdo|digital|motion/i], ['personagem', 'Personagem', /personagem/i], ['live', 'Live marketing', /live|evento|ação de rua/i]]
 const tags = c => CATS.filter(([, , re]) => re.test(c.formato)).map(([k]) => k).join(' ')
 const item = (b, c, n) => `<li data-tags="${tags(c)}"><a href="${b}trabalhos/${c.slug}/${IDX}" style="--cor:${c.cor}">
-  <img src="${b}${checa(m(c, c.capa))}" alt="" loading="lazy"><span class="mono">${pad(n)}</span><strong>${esc(c.cliente)}</strong><em>${esc(c.titulo)}</em><span class="mono indice__fmt">${esc(c.formato)}</span></a></li>`
+  <img src="${b}${checa(m(c, c.capa))}"${dim(m(c, c.capa))} alt="" loading="lazy" decoding="async"><span class="mono">${pad(n)}</span><strong>${esc(c.cliente)}</strong><em>${esc(c.titulo)}</em><span class="mono indice__fmt">${esc(c.formato)}</span></a></li>`
 
 // frase do manifesto em palavras; cada uma recebe sua posição (--i de 0 a 1) para acender em sequência
 const acende = (forte, leve) => {
@@ -123,7 +125,7 @@ function home() {
 </section>`
   const arq = `<section class="arquivo" id="arquivo">
   <div class="arquivo__topo"><h2>Arquivo</h2><p class="mono">${arquivo.length} trabalhos</p></div>
-  <ul class="arquivo__grade">${arquivo.map(c => `<li><a href="trabalhos/${c.slug}/${IDX}" style="--cor:${c.cor}"><img src="${checa(m(c, c.capa))}" alt="" loading="lazy"><strong>${esc(c.cliente)}</strong><span>${esc(c.titulo)}</span></a></li>`).join('')}</ul>
+  <ul class="arquivo__grade">${arquivo.map(c => `<li><a href="trabalhos/${c.slug}/${IDX}" style="--cor:${c.cor}"><img src="${checa(m(c, c.capa))}"${dim(m(c, c.capa))} alt="" loading="lazy" decoding="async"><strong>${esc(c.cliente)}</strong><span>${esc(c.titulo)}</span></a></li>`).join('')}</ul>
 </section>`
   const sobre = `<section class="sobre" id="sobre">
   <p class="sobre__lema">Ideia que cabe <em>numa frase.</em><br>Execução que aguenta <em>ser vista de perto.</em></p>
@@ -143,10 +145,10 @@ function home() {
 
 // ---------- página de case ----------
 function bloco(b, c, k) {
-  const img = (f, cls = '') => `<img class="${cls}" src="${b}${checa(m(c, f))}" alt="" loading="lazy">`
+  const img = (f, cls = '', k) => `<img${cls ? ` class="${cls}"` : ''} src="${b}${checa(m(c, f))}"${dim(m(c, f))} alt="" loading="lazy" decoding="async"${k != null ? ` style="--k:${k}"` : ''}>`
   const leg = k.legenda ? `<figcaption>${k.label ? `<span class="selo">${esc(k.label)}</span> ` : ''}${esc(k.legenda)}</figcaption>` : ''
   if (k.t === 'full') return `<figure class="b-full" data-surge>${img(k.src)}${leg}</figure>`
-  if (k.t === 'grid') return `<figure class="b-grid" style="--cols:${k.cols}" data-surge>${k.items.map(f => img(f)).join('')}${leg}</figure>`
+  if (k.t === 'grid') return `<figure class="b-grid" style="--cols:${k.cols}" data-surge>${k.items.map((f, i) => img(f, '', i)).join('')}${leg}</figure>`
   // posts de social dentro de um celular: a peça vista no formato em que circulou
   if (k.t === 'celular') return `<figure class="b-celular" data-surge><div class="b-celular__fila">${k.items.map(f => `<div class="celular"><div class="celular__tela celular__tela--feed"><p class="celular__perfil"><i style="background:${c.cor}"></i>${esc(c.cliente)}</p>${img(f)}<p class="celular__legenda"><i></i><i></i></p></div></div>`).join('')}</div>${leg}</figure>`
   // variação de KV: imagem gerada sem texto + título da campanha em tipografia real
@@ -163,7 +165,7 @@ function filmes(b, c) {
     return `<article class="filme${vert ? ' filme--vertical' : ''}">${vert ? '<div class="celular"><div class="celular__tela">' : ''}
     <div class="filme__tela" style="aspect-ratio:${p.w}/${p.h}">
       <button class="filme__play" data-play="${b}${src}" aria-label="Assistir ${esc(f.titulo)} com som">
-        <img src="${b}${m(c, f.id + '-poster.jpg')}" alt="" loading="lazy"><span class="filme__icone">▶</span>
+        <img src="${b}${m(c, f.id + '-poster.jpg')}"${dim(m(c, f.id + '-poster.jpg'))} alt="" loading="lazy" decoding="async"><span class="filme__icone">▶</span>
       </button>
     </div>${vert ? '</div></div>' : ''}
     <div class="filme__info"><h3>${esc(f.titulo)} <span class="mono">${dur(p.d)}</span></h3>${f.nota ? `<p>${esc(f.nota)}</p>` : ''}</div>
@@ -179,7 +181,7 @@ function pagina(c, i, lista) {
   const kv = c.capaTexto && !c.capaLimpa
   const fundoTopo = c.capaLimpa ? m(c, c.capaLimpa) : capa
   const topoCase = `<section class="case-topo${kv ? ' case-topo--kv' : ''}" style="--cor:${c.cor};--tinta:${tintaDe(c)}">
-  <div class="case-topo__midia">${c.loop && !c.capaLimpa ? video(b, m(c, c.loop + '.mp4'), 'case-topo__video', capa) : `<img class="case-topo__video" src="${b}${checa(fundoTopo)}" alt="${kv ? esc(c.cliente + ' — ' + c.titulo) : ''}">`}</div>
+  <div class="case-topo__midia">${c.loop && !c.capaLimpa ? video(b, m(c, c.loop + '.mp4'), 'case-topo__video', capa) : `<img class="case-topo__video" src="${b}${checa(fundoTopo)}"${dim(fundoTopo)} fetchpriority="high" alt="${kv ? esc(c.cliente + ' — ' + c.titulo) : ''}">`}</div>
   <div class="case-topo__texto"><p class="mono">${esc(c.formato)}</p><p class="case-topo__cliente">${esc(c.cliente)}</p><h1>${esc(c.titulo)}</h1></div>
 </section>`
   const texto = `<section class="case-texto">
@@ -189,7 +191,7 @@ function pagina(c, i, lista) {
   ${c.resultado ? `<div><p class="mono">Resultado</p><p class="case-texto__resultado">${esc(c.resultado)}</p></div>` : ''}
 </section>`
   const ficha = `<section class="ficha"><p class="mono">Ficha técnica</p><dl>${(c.capaLimpa ? [...c.ficha, ['Capa', 'Releitura autoral com IA, sem o texto do KV original']] : c.ficha).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`
-  const seguinte = `<a class="proximo" href="${b}trabalhos/${prox.slug}/${IDX}" style="--cor:${prox.cor};--tinta:${tintaDe(prox)}"><span class="mono">Próximo</span><strong>${esc(prox.cliente)}</strong><em>${esc(prox.titulo)}</em><img src="${b}${m(prox, prox.capa)}" alt="" loading="lazy"></a>`
+  const seguinte = `<a class="proximo" href="${b}trabalhos/${prox.slug}/${IDX}" style="--cor:${prox.cor};--tinta:${tintaDe(prox)}"><span class="mono">Próximo</span><strong>${esc(prox.cliente)}</strong><em>${esc(prox.titulo)}</em><img src="${b}${m(prox, prox.capa)}"${dim(m(prox, prox.capa))} alt="" loading="lazy" decoding="async"></a>`
   const html = head(b, { titulo: `${c.cliente} — ${c.titulo} | ${P.nome}`, desc: c.ideia.slice(0, 180), img: capa, url: `trabalhos/${c.slug}/` }) +
     `<body class="pg-case" style="--cor:${c.cor};--tinta:${tintaDe(c)}">${topo(b)}<main>${topoCase}${texto}${filmes(b, c)}<section class="blocos">${(c.capaLimpa && !JSON.stringify(c.blocos).includes(c.capa) ? [{ t: 'full', src: c.capa }, ...c.blocos] : c.blocos).map(k => bloco(b, c, k)).join('')}</section>${ficha}<nav class="vizinhos mono" aria-label="Outros trabalhos"><a href="${b}trabalhos/${ant.slug}/${IDX}" rel="prev" data-tecla="ArrowLeft">← ${esc(ant.cliente)}</a><button class="link" data-abre-indice>Todos os trabalhos</button><a href="${b}trabalhos/${prox.slug}/${IDX}" rel="next" data-tecla="ArrowRight">${esc(prox.cliente)} →</a></nav>${seguinte}${contato(b)}</main>${fim(b)}`
   mkdirSync(`trabalhos/${c.slug}`, { recursive: true })

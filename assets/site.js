@@ -116,3 +116,13 @@ document.querySelectorAll('[data-desliza]').forEach(bt => bt.addEventListener('c
   const t = bt.parentElement.querySelector('.d-trilho')
   t.scrollBy({ left: +bt.dataset.desliza * t.firstElementChild.offsetWidth, behavior: reduz ? 'auto' : 'smooth' })
 }))
+
+// Troca de página: ao seguir o "Próximo", a capa dele é a que cresce até o topo do case seguinte (View Transitions).
+addEventListener('pageswap', e => {
+  if (!e.viewTransition) return
+  document.querySelector('.case-topo__midia')?.style.setProperty('view-transition-name', 'none')
+  const p = document.querySelector('.proximo')
+  if (p && e.activation?.entry?.url === p.href) p.querySelector('img').style.viewTransitionName = 'capa'
+})
+// voltando pelo histórico (bfcache), a página volta com os nomes da saída: limpa
+addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.case-topo__midia, .proximo img').forEach(el => el.style.viewTransitionName = '') })
