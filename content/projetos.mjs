@@ -632,7 +632,7 @@ export const arquivo = [
     blocos: [
       { t: 'celular', items: ['lucas.webp', 'megafone.webp'], legenda: 'O Lucas apresenta a plataforma e convoca os instaladores.' },
       { t: 'grid', cols: 4, items: ['capitao-clima-1.webp', 'capitao-clima-2.webp', 'capitao-clima-3.webp', 'capitao-clima-4.webp'], legenda: 'A saga do Capitão Clima: missões em capítulos para os instaladores, até o último, em Manaus.' },
-      { t: 'grid', cols: 3, items: ['007.webp', 'monstro.webp', 'senhor-do-tempo.webp'], legenda: 'Referências pop: 007, o Monstro do bem-estar e o Senhor do Tempo.' },
+      { t: 'grid', cols: 2, items: ['monstro.webp', 'senhor-do-tempo.webp'], legenda: 'Referências pop: o Monstro do bem-estar e o Senhor do Tempo.' },
       { t: 'grid', cols: 3, items: ['deserto.webp', 'cafezinho.webp', 'manaus.webp'], legenda: 'Você conseguiria vender areia no deserto? Estudar na hora do cafezinho. #BoraPraManaus.' },
       { t: 'grid', cols: 3, items: ['halloween.webp', '10k.webp', 'maratona.webp'], legenda: 'Halloween, os 10 mil seguidores e a Maratona de Cursos.' },
       { t: 'grid', cols: 4, items: ['medalhas.webp', 'futebol.webp', 'multimetros.webp', 'consumidor.webp'] },
