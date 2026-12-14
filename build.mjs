@@ -272,7 +272,7 @@ function propostaD() {
     <button class="d-seta d-seta--ant" data-desliza="-1" aria-label="Trabalho anterior">←</button><button class="d-seta d-seta--prox" data-desliza="1" aria-label="Próximo trabalho">→</button>
   </section>
   <section class="d-ola" id="sobre">
-    <p>Oi, eu sou o <a href="#contato">Renan Nunes</a>, diretor de arte e head de criação. Há 22 anos transformo ideia simples em imagem que fica: filme, personagem, evento e campanha. Passei por ${P.agencias.slice(0, -1).join(', ')} e ${P.agencias.at(-1)}, e no caminho vieram um Bronze em Cannes, 7 prêmios no Caio e o Ouro do Maio Amarelo com a Thinkseg.</p>
+    <p>Oi, eu sou o <a href="#contato">Renan Nunes</a>, diretor de arte e head de criação. Há 22 anos transformo ideias claras em imagens que não saem da cabeça: filme, personagem, evento e campanha. Passei por ${P.agencias.slice(0, -1).join(', ')} e ${P.agencias.at(-1)}, e no caminho vieram um Bronze em Cannes, 7 prêmios no Caio e o Ouro do Maio Amarelo com a Thinkseg.</p>
     <p>Bora conversar? Manda um oi em <a href="mailto:${P.email}">${P.email}</a>.</p>
     <p class="b-aviso mono">Proposta D · vitrine — <a href="${b}${IDX || 'index.html'}">A</a> · <a href="${b}proposta-b/${IDX}">B</a> · <a href="${b}proposta-c/${IDX}">C</a></p>
   </section>
