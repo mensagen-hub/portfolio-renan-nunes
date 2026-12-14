@@ -2,12 +2,16 @@
 // Uso: node build.mjs   (depois de rodar _producao/media.py)
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { pessoa as P, abertura, destaques, arquivo } from './content/projetos.mjs'
 
 const SITE = process.env.SITE_URL || ''   // ex.: https://renannunes.com.br  (para og:image absoluta)
 const IDX = process.env.LOCAL ? 'index.html' : ''   // prévia por file:// precisa do arquivo explícito
 const todos = [...destaques, ...arquivo]
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+// versão no endereço do CSS/JS: HTML novo nunca encontra folha antiga no cache do visitante
+const ver = f => `${f}?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8)}`
+const CSS = ver('assets/site.css'), JS = ver('assets/site.js')
 const pad = n => String(n).padStart(2, '0')
 const m = (c, f) => `media/${c.slug}/${f}`
 
@@ -35,7 +39,7 @@ ${SITE ? `<meta property="og:url" content="${SITE}/${url}">` : ''}<meta name="tw
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="${b}assets/logo-r.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${b}assets/site.css">
+<link rel="stylesheet" href="${b}${CSS}">
 <script>document.documentElement.classList.add('js'); addEventListener('pagereveal', e => e.viewTransition?.ready.catch(() => {}))</script>
 </head>`
 
@@ -82,7 +86,7 @@ const contato = (b, grande) => `<section class="contato${grande ? ' contato--gra
   <p class="contato__rodape mono">${LOGO}${P.nomeCompleto} · São Paulo · <button class="link" data-abre-indice>Índice de trabalhos</button></p>
 </section>`
 
-const fim = b => `${indice(b)}<script src="${b}assets/site.js" defer></script></body></html>`
+const fim = b => `${indice(b)}<script src="${b}${JS}" defer></script></body></html>`
 
 const video = (b, src, cls = '', poster = '') => {
   const sm = src.replace(/\.mp4$/, '-sm.mp4')
