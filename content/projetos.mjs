@@ -3,24 +3,60 @@
 // Regras editoriais: só afirmar o que está documentado. O que falta vai em `confirmar`.
 // Capa com texto (capaTexto) já mostra a peça inteira no topo: não repita a capa como primeiro bloco.
 // Imagens de IA: label 'Simulação' (peça em contexto que não existiu) ou 'Releitura autoral'.
+// capaLimpa (releitura da capa feita com IA) não é mais usada pelo site: o topo do case mostra sempre a peça original.
 
 export const pessoa = {
   nome: 'Renan Nunes',
   nomeCompleto: 'Renan Nunes da Cruz',
   funcao: 'Diretor de arte e head de criação',
-  linha: '22 anos de publicidade. Campanha, filme, personagem e live marketing.',
+  linha: '22 anos criando campanhas, filmes e experiências para marcas e pessoas.',
+  assinatura: ['Ideias que saem do papel.', 'E ficam na cabeça.'],
   email: 'rnclabel@gmail.com',
   whatsapp: '5511998979091',
   whatsappTexto: '+55 11 99897-9091',
   linkedin: 'https://www.linkedin.com/in/renan-nunes-b444515a/',
-  agencias: ['Tridente.ag', 'TED Live Marketing', 'FOR IN', 'WMcCANN', 'The Group'],
-  premios: [
-    ['Cannes Lions', 'Bronze em Outdoor'],
-    ['Prêmio Caio', '7 prêmios em live marketing'],
-    ['Maio Amarelo', 'Ouro com a Thinkseg'],
+  cidade: 'São Paulo',
+  // Sobre: um parágrafo por item. Sem repetir os "22 anos" da abertura.
+  bio: [
+    'Sou Renan Nunes, diretor de arte e head de criação. Trabalho com ideias que atravessam formatos: da campanha ao filme, do digital às experiências ao vivo.',
+    'Gosto de participar do processo inteiro. Entender o problema, encontrar a ideia, desenvolver as pessoas e cuidar da execução até o último detalhe.',
+    'Pai do Raví, a melhor conquista da minha vida.',
   ],
+  // Trajetória, da mais recente para a mais antiga: [casa, o que está documentado]. Sem datas até o Renan informar.
+  trajetoria: [
+    ['Tridente.ag', 'Liderança de criação, com uma equipe de 10 pessoas'],
+    ['TED Live Marketing', 'Fundador, à frente de uma equipe de 15 pessoas'],
+    ['FOR IN', 'Direção de arte'],  // documentado na ficha de Droga Raia
+    ['WMcCANN', ''],
+    ['The Group', ''],
+  ],
+  agencias: ['Tridente.ag', 'TED Live Marketing', 'FOR IN', 'WMcCANN', 'The Group'],
+  // Reconhecimentos: [prêmio, conquista, projeto, slug do case ou null]. Só entra o que tem respaldo; sem case ligado, fica sem link.
+  premios: [
+    ['Maio Amarelo', 'Ouro', 'Thinkseg', 'thinkseg-maio-amarelo'],
+    ['Prêmio Caio', '7 categorias', 'Epson One Experience', 'epson-one-experience'],
+    ['Cannes Lions', 'Bronze em Outdoor', null, null],
+  ],
+  competencias: ['Direção de arte', 'Liderança de criação', 'Conceito e campanha integrada', 'Filme e audiovisual', 'Live marketing e eventos', 'Personagens e 3D', 'Planejamento', 'Gestão de equipes', 'IA aplicada à criação'],
   marcas: 'Roku, Consórcio Volkswagen, Giraffas, Embracon, Starbucks, Vivo, Electrolux, Banco Daycoval, Banco Santander, AccorHotels, Epson, Hasbro, SKY, Chilli Beans, MAN Latin America, AXA Seguros, Thinkseg, Decathlon, Drogasil, Droga Raia, Marba, Tele Sena e Deel',
+  // Pendências de informação pessoal: aparecem só no relatório do build, nunca no site.
+  confirmar: ['Cannes Lions, Bronze em Outdoor: ano e campanha, para ligar o prêmio a um case', 'Cargo na WMcCANN e na The Group (hoje aparecem sem função)', 'Anos de cada passagem da trajetória'],
 }
+
+// Seleção editorial da home: os oito projetos, na ordem em que aparecem. Para trocar, mova, tire ou acrescente uma linha.
+// comp: cine (filme em tela cheia) · cor (fundo na cor da campanha, uma peça em destaque) · meia (peça em 60% da tela, texto no resto)
+//       trio (três peças em composição assimétrica) · compara (render × evento, arrastável)
+// midia: imagem principal (sem `midia`, usa a capa). pecas: imagens de apoio. curto: título reduzido só para a home.
+export const selecao = [
+  { slug: 'roku', comp: 'cor', midia: 'roku-129.webp', pecas: ['roku-131.webp', 'roku-143.webp'] },
+  { slug: 'thinkseg-maio-amarelo', comp: 'cine', selo: 'Ouro no Maio Amarelo' },
+  { slug: 'consorcio-vw', comp: 'meia', filme: true, pecas: ['tera.webp'] },
+  { slug: 'giraffas', comp: 'trio', midia: 'pescocar-kv.webp', pecas: ['e-o-bixo.webp', 'nem-big.webp'] },
+  { slug: 'accor-rugby', comp: 'cine', curto: 'Seleção Brasileira de Rugby' },
+  { slug: 'starbucks-dc', comp: 'cor', midia: 'trio.webp', pecas: ['batman.webp', 'flash.webp', 'superman.webp'] },
+  { slug: 'epson-one-experience', comp: 'compara', selo: '7 categorias no Prêmio Caio' },
+  { slug: 'embracon-cafu', comp: 'meia', midia: 'varzea.webp', filme: true },
+]
 
 // Abertura da home: cortes no movimento. Tempos batem com hero() em _producao/media.py.
 export const abertura = [
@@ -45,8 +81,8 @@ export const destaques = [
     frase: 'As pessoas amam personagens. Então a Roku ganhou o seu.',
     falas: ['Nos streamings, tem uma coisa em comum a quase tudo:', 'personagens.', 'Mocinhos, vilões, ídolos do esporte.', 'Então a Roku ganhou o seu.'],
     cenaImgs: ['roku-70.webp', 'roku-81.webp', 'roku-92.webp', 'roku-131.webp', 'roku-142.webp', 'roku-143.webp'],
-    ideia: 'Entre os milhares de conteúdos dos streamings parceiros, uma coisa se repete: personagens. As pessoas amam mocinhos, vilões e ídolos do esporte — e as marcas já perceberam isso. A Roku ganhou o seu: o Roky, um assistente com personalidade própria para conversar com o público em cada rede.',
-    execucao: 'Personagem 3D com repertório de expressões e figurinos para cada tema — esporte, cinema, lançamentos. A linha “Mais na sua TV” para campanha, stickers para WhatsApp, posts e stories com tom de conversa e um papel claro para cada rede: Instagram para collabs, X para entrar na conversa, TikTok para tendências e WhatsApp para o dia a dia.',
+    ideia: 'Entre os milhares de conteúdos dos streamings parceiros, uma coisa se repete: personagens. As pessoas amam mocinhos, vilões e ídolos do esporte, e as marcas já perceberam isso. A Roku ganhou o seu: o Roky, um assistente com personalidade própria para conversar com o público em cada rede.',
+    execucao: 'Personagem 3D com repertório de expressões e figurinos para cada tema: esporte, cinema, lançamentos. A linha “Mais na sua TV” para campanha, stickers para WhatsApp, posts e stories com tom de conversa e um papel claro para cada rede: Instagram para collabs, X para entrar na conversa, TikTok para tendências e WhatsApp para o dia a dia.',
     papel: 'Direção de arte e desenvolvimento do personagem.',
     blocos: [
       { t: 'grid', cols: 3, items: ['roku-70.webp', 'roku-79.webp', 'roku-92.webp', 'roku-81.webp', 'roku-104.webp', 'roku-91.webp'], legenda: 'Personalidade antes de produto: as primeiras falas do Roky.' },
@@ -72,7 +108,7 @@ export const destaques = [
     ideia: 'Toda grande conquista começa quando alguém decide virar a chave. Com Galvão Bueno à frente da comunicação, cada mensagem ganha emoção ao mostrar que todo sonho pode virar realidade quando existe confiança para dar o primeiro passo.',
     execucao: 'Galvão em estúdio de luz azul ao lado do T-Cross, o emblema aceso e o “sem juros, sem entrada” como checklist. No rádio, um spot de 30” na voz dele. Nas redes, a linha do Consórcio Nacional Volkswagen com Amarok, ID.4, Nivus e Virtus. Nos 50 anos do consórcio, a história da marca em reels e carrosséis; na Blue Friday, Galvão de novo à frente e uma ligação que ninguém quer recusar.',
     papel: null, confirmar: ['Ano, função e ficha técnica', 'Autoria das peças de Instagram de 2026 (50 anos e Blue Friday)'],
-    filmes: [{ id: 'vire-a-chave', titulo: 'Vire a chave — 30”', nota: null }, { id: 'vire-a-chave-2', titulo: 'Vire a chave — 30”, versão 2', nota: null }, { id: 'spot-galvao', titulo: 'Spot de rádio — 30”', nota: 'Na voz de Galvão Bueno.' }, { id: '50-anos', titulo: '50 anos — Reel', nota: 'Do Fusca ao Tera: aqui foi nosso ponto de partida.' }, { id: 'blue-friday-chamando', titulo: 'Blue Friday — Reel', nota: 'O Consórcio Volkswagen está chamando. Atender ou não atender?' }],
+    filmes: [{ id: 'vire-a-chave', titulo: 'Vire a chave · 30”', nota: null }, { id: 'vire-a-chave-2', titulo: 'Vire a chave · 30”, versão 2', nota: null }, { id: 'spot-galvao', titulo: 'Spot de rádio · 30”', nota: 'Na voz de Galvão Bueno.' }, { id: '50-anos', titulo: '50 anos · Reel', nota: 'Do Fusca ao Tera: aqui foi nosso ponto de partida.' }, { id: 'blue-friday-chamando', titulo: 'Blue Friday · Reel', nota: 'O Consórcio Volkswagen está chamando. Atender ou não atender?' }],
     blocos: [
       { t: 'grid', cols: 3, items: ['detalhe.webp', 'galvao.webp', 'vire-a-chave-final.webp'], legenda: 'Frames do filme com Galvão Bueno.' },
       { t: 'grid', cols: 4, items: ['amarok.webp', 'estrada.webp', 'id4-rio.webp', 'id4.webp', 'nivus.webp', 'recarga.webp', 'tera.webp', 'virtus.webp'], legenda: 'Consórcio Nacional Volkswagen nas redes.' },
@@ -145,10 +181,10 @@ export const destaques = [
     frase: 'The Night Coffee. The Fast Coffee. The Super Coffee.',
     cenaImgs: ['flash.webp', 'batman.webp', 'superman.webp', 'ia-star-a.webp'],
     ideia: 'Três copos, três heróis, três rotinas: o Batman é o The Night Coffee, 500 ml para quem troca o dia pela noite; o Flash é o The Fast Coffee, 250 ml para quem não perde tempo; o Superman é o The Super Coffee, 700 ml para quem precisa de muito café.',
-    execucao: 'Copos colecionáveis com arte de HQ, muros texturizados, onomatopeias e o título como balão. O tamanho do copo é o argumento — e a personalidade do herói explica o tamanho.',
+    execucao: 'Copos colecionáveis com arte de HQ, muros texturizados, onomatopeias e o título como balão. O tamanho do copo é o argumento, e a personalidade do herói explica o tamanho.',
     papel: 'Direção de arte.',
     blocos: [
-      { t: 'full', src: 'flash.webp', legenda: 'The Fast Coffee — “Pra quem não perde tempo”.' },
+      { t: 'full', src: 'flash.webp', legenda: 'The Fast Coffee: “Pra quem não perde tempo”.' },
       { t: 'grid', cols: 2, items: ['batman.webp', 'superman.webp'] },
       { t: 'full', src: 'ia-star-a.webp', label: 'Releitura autoral', legenda: 'Releitura autoral: os três copos fotografados num balcão, imagem criada com IA a partir dos KVs originais. A arte dos copos é a da campanha.' },
       { t: 'full', src: 'sim-cafe.webp', label: 'Simulação', legenda: 'Simulação: o copo do Flash em contexto real, imagem criada com IA para esta apresentação. Não é registro da campanha.' },
@@ -170,8 +206,8 @@ export const destaques = [
     execucao: 'O filme começa na várzea, entre a molecada, passa pelo arquivo da carreira e termina com o gesto mais famoso dele, agora com a camisa 100% Embracon. Na Copa, a linguagem do futebol entra na oferta: não espere os 45 do segundo tempo, drible os juros.',
     papel: 'Direção de arte, em dupla com Marcelo Mazuchelli.',
     filmes: [
-      { id: 'cafu', titulo: 'Cafu — 30”', nota: 'Começa na várzea, entre a molecada, e termina com o gesto mais famoso da carreira dele.' },
-      { id: 'cafu-15', titulo: 'Cafu — 15”', nota: 'A mesma história no tempo da mídia digital.' },
+      { id: 'cafu', titulo: 'Cafu · 30”', nota: 'Começa na várzea, entre a molecada, e termina com o gesto mais famoso da carreira dele.' },
+      { id: 'cafu-15', titulo: 'Cafu · 15”', nota: 'A mesma história no tempo da mídia digital.' },
     ],
     blocos: [
       { t: 'grid', cols: 2, items: ['varzea.webp', 'arquivo-cafu.webp'], legenda: 'Da várzea ao arquivo.' },
@@ -201,10 +237,10 @@ export const destaques = [
     resultado: 'O digital virou o maior canal de vendas da Tele Sena.',
     filmes: [
       { id: 'larissa-case', titulo: 'Case Larissa Manoela', nota: 'Clipe, filmes e a jornada até o cadastro no site.' },
-      { id: 'larissa-clipe', titulo: 'Clipe Larissa Manoela — 60”', nota: 'Cenografia de neon, dança e a cartela entrando no ritmo do clipe.' },
-      { id: 'larissa-grafite', titulo: 'Grafite — 30”', nota: null },
-      { id: 'larissa-porquinho', titulo: 'Porquinho turista — 30”', nota: null },
-      { id: 'larissa-garagem', titulo: 'Porta de garagem — 30”', nota: null },
+      { id: 'larissa-clipe', titulo: 'Clipe Larissa Manoela · 60”', nota: 'Cenografia de neon, dança e a cartela entrando no ritmo do clipe.' },
+      { id: 'larissa-grafite', titulo: 'Grafite · 30”', nota: null },
+      { id: 'larissa-porquinho', titulo: 'Porquinho turista · 30”', nota: null },
+      { id: 'larissa-garagem', titulo: 'Porta de garagem · 30”', nota: null },
     ],
     blocos: [
       { t: 'grid', cols: 2, items: ['larissa.webp', 'larissa-danca.webp'] },
@@ -236,7 +272,7 @@ export const destaques = [
     ideia: 'A EQI apresenta Alegria, do Cirque du Soleil, e usa o espetáculo como argumento: o salto do acrobata e a decisão de investimento pedem o mesmo cuidado. O filme alterna o picadeiro e a assessoria, com processos eficientes e orientações precisas.',
     execucao: 'Luz baixa, o verde da marca e cortes casados entre o trapézio e o gesto de quem orienta o cliente. No desdobramento, o KV de Alegria para os clientes EQI e a Money Week.',
     papel: null, confirmar: ['Ano, função e ficha técnica'],
-    filmes: [{ id: 'cirque', titulo: 'EQI e Cirque du Soleil — 60”', nota: 'Precisão em cada escolha.' }, { id: 'legado', titulo: 'Qual o próximo passo para multiplicar seu legado?', nota: null }],
+    filmes: [{ id: 'cirque', titulo: 'EQI e Cirque du Soleil · 60”', nota: 'Precisão em cada escolha.' }, { id: 'legado', titulo: 'Qual o próximo passo para multiplicar seu legado?', nota: null }],
     blocos: [
       { t: 'grid', cols: 2, items: ['cirque-kv.webp', 'money-week.webp'], legenda: 'O KV de Alegria para os clientes EQI e a Money Week.' },
     ],
@@ -278,7 +314,7 @@ export const destaques = [
     capa: 'titulo.webp', loop: 'loop',
     frase: 'Os boletos viraram vilões. A cartela virou superpoder.',
     cenaImgs: ['aluguel.webp', 'condominio.webp', 'luz.webp', 'gasolina.webp', 'heroi.webp', 'cartela.webp'],
-    ideia: 'Aluguel, Condomínio, Luz e Gasolina ganham olhos, dentes e asas e passam a aterrorizar a cidade. Contra eles, o porquinho da Tele Sena vira super-herói — e a cartela de prêmios é o superpoder.',
+    ideia: 'Aluguel, Condomínio, Luz e Gasolina ganham olhos, dentes e asas e passam a aterrorizar a cidade. Contra eles, o porquinho da Tele Sena vira super-herói, e a cartela de prêmios é o superpoder.',
     execucao: 'Animação de 2min40 em linguagem de quadrinho: cenários ilustrados, personagens em 3D e os vilões desenhados a partir do próprio boleto.',
     papel: 'Direção de arte.',
     confirmar: ['Ficha técnica de Super Porquinho e do filme de Natal'],
@@ -304,14 +340,14 @@ export const destaques = [
     execucao: 'Campanha full mídia, com TV Elemidia e internet, feita com orçamento enxuto: o balão do desejo (“Ah, como eu queria aquele carro…”), a mão da Embracon e a virada para “Poder, sim!”.',
     papel: null, confirmar: ['Ano, função e ficha técnica'],
     resultado: 'Mesmo com verba baixa, a campanha superou os resultados esperados.',
-    filmes: [{ id: 'filme', titulo: 'Querer é poder, sim — 15”', nota: null }],
+    filmes: [{ id: 'filme', titulo: 'Querer é poder, sim · 15”', nota: null }],
     blocos: [
       { t: 'grid', cols: 3, items: ['queria.webp', 'carro.webp', 'capa.webp'] },
     ],
     ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Embracon']],
   },
   {
-    slug: 'thinkseg-maio-amarelo',
+    slug: 'thinkseg-maio-amarelo', barras: 1.36,  // capa e loop vêm em 2,39:1 com tarjas pretas dentro do arquivo
     cliente: 'Thinkseg',
     titulo: 'Maio Amarelo',
     formato: 'Campanha · Ação de rua · Filmes',
@@ -319,7 +355,7 @@ export const destaques = [
     cena: 'final',
     capa: 'baloes.webp', loop: 'loop',
     frase: 'Ouro entre cerca de 4.000 empresas.',
-    ideia: 'Trânsito seguro não se ensina só com estatística. A campanha levou o laço amarelo para a rua — para a fachada, para o pedal, para o semáforo — e fez do Maio Amarelo um movimento que dava para vestir.',
+    ideia: 'Trânsito seguro não se ensina só com estatística. A campanha levou o laço amarelo para a rua, para a fachada, para o pedal, para o semáforo, e fez do Maio Amarelo um movimento que dava para vestir.',
     execucao: '14 vídeos e 27 posts no digital e ações físicas em São Paulo: distribuição de camisetas, bonés e sacolas, um laço amarelo gigante, fachada iluminada com frases de alerta e materiais educativos. O Pedal Seguro levou centenas de ciclistas para a rua.',
     papel: 'Direção de criação.',
     resultado: 'Troféu Ouro entre cerca de 4.000 empresas avaliadas nacionalmente, à frente de marcas como Uber e Bradesco. Cerca de 2 milhões de visualizações nos posts e 130 mil nos vídeos.',
@@ -349,7 +385,7 @@ export const destaques = [
     ideia: 'Mais uma celebridade construindo a nova identidade da Tele Sena: mais conhecida, mais popular ainda. Com Zeca Pagodinho, a cartela chega a um almoço entre amigos como mais uma porção na mesa.',
     execucao: 'Filme de 30” com elenco em volta da mesa e a cartela abrindo em 3D, cada prêmio num selo: casa, carro, pagamento de dívidas e um carro todo dia.',
     papel: null, confirmar: ['Ano, função e ficha técnica'],
-    filmes: [{ id: 'natal-2019', titulo: 'Uma porção de prêmios — 30”', nota: null }],
+    filmes: [{ id: 'natal-2019', titulo: 'Uma porção de prêmios · 30”', nota: null }],
     blocos: [
       { t: 'grid', cols: 2, items: ['mesa.webp', 'capa.webp'] },
       { t: 'grid', cols: 3, items: ['carros.webp', 'dividas.webp', 'carro-todo-dia.webp'] },
@@ -367,7 +403,7 @@ export const destaques = [
     frase: 'Do render ao chão do evento.',
     compara: [['render-esferas.webp', 'real-esferas.webp'], ['render-carro.webp', 'real-carro.webp']],
     ideia: 'O primeiro grande evento da Epson no Brasil: clientes de todo o país reunidos numa experiência que traduzisse a inovação da marca.',
-    execucao: 'Cada ilha do evento foi pensada para colocar o produto em uso — projeção imersiva, têxtil, varejo, home, tasting de produtos. Trabalhei lado a lado com os times de 3D e cenografia; as comparações abaixo mostram quanto do render chegou ao evento.',
+    execucao: 'Cada ilha do evento foi pensada para colocar o produto em uso: projeção imersiva, têxtil, varejo, home, tasting de produtos. Trabalhei lado a lado com os times de 3D e cenografia; as comparações abaixo mostram quanto do render chegou ao evento.',
     papel: 'Direção de arte e acompanhamento do planejamento.',
     resultado: 'O evento conquistou 7 categorias no Prêmio Caio.',
     filmes: [
@@ -433,7 +469,7 @@ export const destaques = [
     capa: 'sorriso.webp', loop: 'loop',
     frase: 'Uma vida inteira contada pelas conquistas que cabem nela.',
     cenaImgs: ['casamento.webp', 'sorriso.webp', 'barraca.webp', 'luz.webp', 'gravata.webp', 'vhs.webp', 'agua.webp', 'abraco.webp'],
-    ideia: 'Uma vida inteira contada pelas conquistas que cabem nela: o casamento, a casa, os filhos, o primeiro carro do filho. O consórcio aparece como aquilo que torna cada etapa possível — e a marca só entra no fim.',
+    ideia: 'Uma vida inteira contada pelas conquistas que cabem nela: o casamento, a casa, os filhos, o primeiro carro do filho. O consórcio aparece como aquilo que torna cada etapa possível, e a marca só entra no fim.',
     execucao: 'Formato scope, luz natural, câmera próxima da pele e montagem de memória. Até a textura de VHS entra para marcar a passagem do tempo.',
     papel: null,
     confirmar: ['Agência, ano e minha função neste filme', 'Ficha técnica (produtora, direção de cena)'],
@@ -488,7 +524,7 @@ export const arquivo = [
     ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Banco Daycoval'], ['Direção de criação', 'Camila Dammann; Hércules Torres (Conta Global)'], ['Direção de arte', 'Renan Nunes'], ['Redação', 'Felipe Sato (Conta Global)']] },
   { slug: 'daycoval-fgts', capaTexto: true, cliente: 'Banco Daycoval', titulo: 'Precisou, autorizou, sacou!', formato: 'Key visual · Campanha de produto', cor: '#f5a81c', capa: 'kv.webp',
     ideia: 'FGTS Antecipado Daycoval. O produto se resolve em três passos, e o conceito também: precisou, autorizou, sacou. O nome aparece dentro de uma barra de busca, como quem acabou de procurar por ele.',
-    execucao: 'Gente no meio do expediente — na cozinha, na obra, na entrega, no metrô — em luz baixa, com o título em três tempos: contorno, branco e azul. Ao lado, o contorno de um celular lista os argumentos: não compromete o orçamento, é fácil de solicitar, tem taxa reduzida.',
+    execucao: 'Gente no meio do expediente (na cozinha, na obra, na entrega, no metrô), em luz baixa, com o título em três tempos: contorno, branco e azul. Ao lado, o contorno de um celular lista os argumentos: não compromete o orçamento, é fácil de solicitar, tem taxa reduzida.',
     papel: null, confirmar: ['Função e ficha técnica'],
     blocos: [
       { t: 'grid', cols: 3, items: ['tranquilidade.webp', 'melhor-hora.webp', 'bolso.webp'], legenda: 'Antecipe sua tranquilidade. Ter dinheiro antes é sempre a melhor hora. O dinheiro que você quer ver no bolso.' },
@@ -524,14 +560,14 @@ export const arquivo = [
     ],
     ficha: [['Agência', 'FOR IN'], ['Cliente', 'Drogasil'], ['Direção de criação', 'Milton Cebola'], ['Direção de arte', 'Renan Nunes'], ['Redação', 'Ígor Paz']] },
   { slug: 'droga-raia', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'Droga Raia', titulo: 'Vamos cuidar de você?', formato: 'Campanha · Ponto de venda', cor: '#00938a', capa: 'momento.webp',
-    ideia: 'Uma pergunta como assinatura — “Do que você precisa agora?” — e uma régua de momentos do dia, da manhã à noite, para organizar a oferta.',
+    ideia: 'Uma pergunta como assinatura, “Do que você precisa agora?”, e uma régua de momentos do dia, da manhã à noite, para organizar a oferta.',
     execucao: 'Toda a linha de social media, pensada para cada momento do dia e cada estação do ano: do lembrete para se exercitar ao cuidado de que você ainda nem precisa.',
     papel: 'Direção de arte.',
     filmes: [{ id: 'aproveite', titulo: 'Aproveite, vitamine o seu dia', nota: null }, { id: 'beleza', titulo: 'Aproveite todo o seu dia', nota: null }],
     blocos: [{ t: 'grid', cols: 2, items: ['sazonal.webp', 'health.webp', 'beauty.webp', 'daycare.webp'] },
       { t: 'full', src: 'kv-alongamento.webp' },
     ],
-    ficha: [['Agência', 'FOR IN'], ['Cliente', 'Droga Raia — Grupo RD'], ['Direção de criação', 'Milton Cebola'], ['Direção de arte', 'Renan Nunes'], ['Redação', 'Tatiana Jacobsohn']] },
+    ficha: [['Agência', 'FOR IN'], ['Cliente', 'Droga Raia · Grupo RD'], ['Direção de criação', 'Milton Cebola'], ['Direção de arte', 'Renan Nunes'], ['Redação', 'Tatiana Jacobsohn']] },
   { slug: 'acucar-guarani', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'Açúcar Guarani', titulo: 'Bora se mexer', formato: 'Jingle · Key visual', cor: '#0a6fb7', capa: 'bike.webp',
     ideia: 'Açúcar é energia para viver melhor. “Bora se mexer” ganhou jingle, clipe, parceria com Smart Fit e a personagem Dai.',
     execucao: 'Paleta, tipografia e estilo gráfico definidos para todos os formatos, com produção acompanhada de perto. A Dai virou o centro da campanha nas redes: motivacional, próxima e com conversa de verdade com o público.',
@@ -550,7 +586,7 @@ export const arquivo = [
       { t: 'grid', cols: 3, items: ['mercure.webp', 'book-rio.webp', 'rollup.webp'], legenda: 'Folder Mercure, book do Rio de Janeiro e roll-ups da campanha.' },
     ],
     ficha: [['Agência', 'FOR IN'], ['Cliente', 'AccorHotels'], ['Direção de arte', 'Renan Nunes'], ['Redação', 'Alexandre Freire']] },
-  { slug: 'monopoly', cliente: 'Hasbro', titulo: 'Monopoly — A história começa aqui', formato: 'Live marketing · Shopping', cor: '#c8102e', capa: '6.webp',
+  { slug: 'monopoly', cliente: 'Hasbro', titulo: 'Monopoly: a história começa aqui', formato: 'Live marketing · Shopping', cor: '#c8102e', capa: '6.webp',
     ideia: 'Uma experiência em shoppings de São Paulo que conta a história do jogo de tabuleiro mais famoso do mundo, sala por sala.',
     execucao: 'Os shoppings viraram cenários interativos que percorrem a trajetória do jogo. Acompanhei a cenografia e as estruturas 3D até a montagem no local.',
     papel: 'Direção de arte, da concepção à montagem.',
@@ -567,25 +603,25 @@ export const arquivo = [
     papel: null, confirmar: ['Ano, função e ficha técnica'],
     filmes: [{ id: 'manifesto', titulo: 'Manifesto General Tire', nota: null }],
     blocos: [], ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Continental']] },
-  { slug: 'sky-day', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'SKY', titulo: 'SKY Day — Movidos por transformação', formato: 'Evento interno', cor: '#d00a2c', capa: 'kv.webp',
-    ideia: 'Um cenário para levar as mensagens do presidente da SKY a todos os colaboradores com proximidade — pela segunda vez no ano.',
+  { slug: 'sky-day', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'SKY', titulo: 'SKY Day: movidos por transformação', formato: 'Evento interno', cor: '#d00a2c', capa: 'kv.webp',
+    ideia: 'Um cenário para levar as mensagens do presidente da SKY a todos os colaboradores com proximidade, pela segunda vez no ano.',
     execucao: 'Desenhei a identidade do evento e participei de layout, paleta, luz e ambientação, até a montagem. O palco precisava falar de transformação sem perder a proximidade.',
     papel: 'Direção de arte: conceito visual, identidade do evento, espaço e cenografia, até a montagem.',
     filmes: [{ id: 'sky-day', titulo: 'SKY Day', nota: null }, { id: 'projeto-3d', titulo: 'Projeto 3D', nota: null }],
     blocos: [{ t: 'grid', cols: 2, items: ['kv.webp', 'tunel.webp', 'palco.webp', 'lounge.webp'] }],
     ficha: [['Cliente', 'SKY'], ['Direção de arte', 'Renan Nunes'], ['Atendimento', 'Isabella Montesanti']] },
   { slug: 'byjus', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'BYJU’S Future School', titulo: 'Criar um app é coisa de criança', formato: 'Personagem · Digital', cor: '#5b2a86', capa: 'kv-menina.webp',
-    ideia: 'Um personagem proprietário — o astronauta — criado a partir da linguagem de stickers do brand book da BYJU’S, para aparecer em toda a comunicação e virar produto.',
+    ideia: 'Um personagem proprietário, o astronauta, criado a partir da linguagem de stickers do brand book da BYJU’S, para aparecer em toda a comunicação e virar produto.',
     execucao: 'Programação para crianças de 6 a 15 anos, num país onde o assunto ainda era novo. A campanha fala com os pais na língua dos filhos: leve, divertida, mostrando que programar pode ser tão natural quanto brincar.',
     papel: 'Direção de arte.',
     filmes: [{ id: 'roblox', titulo: 'Roblox', nota: null }, { id: 'astronauta', titulo: 'Astronauta', nota: null }],
     blocos: [{ t: 'grid', cols: 2, items: ['kv-menina.webp', 'kv-menino.webp'] }, { t: 'grid', cols: 2, items: ['astronauta.webp', 'skate.webp'] }, { t: 'grid', cols: 2, items: ['escola-online.webp', 'roblox-kv.webp'], legenda: 'Aulas de programação on-line para crianças: peças de mídia.' },
       { t: 'full', src: 'future-school.webp' },
     ],
-    ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'BYJU’S — Future School'], ['Direção de criação', 'Marcelo Saravá'], ['Direção de arte', 'Renan Nunes'], ['Redação', 'Fabrício Medea']] },
+    ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'BYJU’S Future School'], ['Direção de criação', 'Marcelo Saravá'], ['Direção de arte', 'Renan Nunes'], ['Redação', 'Fabrício Medea']] },
   { slug: 'orizon', capaTexto: true, cliente: 'Orizon', titulo: 'Transformamos dados em cuidados', formato: 'Key visual · Social', cor: '#0d5bff', capa: 'kv.webp',
     ideia: 'A Orizon cruza uma rede extensa de dados para que a saúde suplementar tenha menos desperdício e menos risco para o paciente. O conceito diz isso em quatro palavras: transformamos dados em cuidados.',
-    execucao: 'Uma esfera de luz reúne as cenas do cuidado — consulta, cirurgia, laboratório — em volta do logo, diante de quem analisa os dados no notebook. Nas peças de resultado, o número vira título: R$ 7 milhões a menos de desperdício por ano na Bradesco Seguros.',
+    execucao: 'Uma esfera de luz reúne as cenas do cuidado (consulta, cirurgia, laboratório) em volta do logo, diante de quem analisa os dados no notebook. Nas peças de resultado, o número vira título: R$ 7 milhões a menos de desperdício por ano na Bradesco Seguros.',
     papel: null, confirmar: ['Ano, função e ficha técnica', 'Foi veiculada?'],
     blocos: [
       { t: 'grid', cols: 2, items: ['bradesco-kv.webp', 'bradesco.webp'], legenda: 'Como? Transformando dados em cuidados.' },
@@ -712,11 +748,11 @@ export const arquivo = [
     ], ficha: [['Cliente', 'Certisign']] },
   { slug: 'aiwa', capaTexto: true, cliente: 'Aiwa', titulo: 'Dê um play na animação das crianças', formato: 'Key visual · Natal', cor: '#d5301f', capa: 'kv.webp',
     ideia: 'O Natal da primeira caixinha de som feita para os filhos. O título resolve produto e data numa frase: dê um play na animação das crianças neste Natal.',
-    execucao: 'Praia, sol e crianças correndo em volta da caixa. Por cima da foto, rabiscos de giz — nuvem, estrela, brilho — como desenho de criança, e o som saindo em ondas de cor.',
+    execucao: 'Praia, sol e crianças correndo em volta da caixa. Por cima da foto, rabiscos de giz (nuvem, estrela, brilho), como desenho de criança, e o som saindo em ondas de cor.',
     papel: null, confirmar: ['Ano, função e ficha técnica'],
     blocos: [], ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Aiwa']] },
   { slug: 'deel', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'Deel', titulo: 'Desenrola com Deel', formato: 'Key visual 3D', cor: '#f7c600', capa: 'kv1.webp',
-    ideia: 'Contratar fora do Brasil dá nó. A Deel desenrola — e o braço que dá nó em si mesmo vira o símbolo da campanha.',
+    ideia: 'Contratar fora do Brasil dá nó. A Deel desenrola, e o braço que dá nó em si mesmo vira o símbolo da campanha.',
     papel: null, confirmar: ['Agência e função'],
     blocos: [{ t: 'grid', cols: 2, items: ['kv1.webp', 'kv3.webp', 'kv4.webp', 'kv5.webp'] }, { t: 'full', src: 'unroll.webp' }], ficha: [['Cliente', 'Deel']] },
 ]

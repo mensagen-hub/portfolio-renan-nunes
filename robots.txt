@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /proposta-b/
+Disallow: /proposta-c/
+Disallow: /proposta-d/
+Disallow: /revisao/
+
+Sitemap: https://mensagen-hub.github.io/portfolio-renan-nunes/sitemap.xml
