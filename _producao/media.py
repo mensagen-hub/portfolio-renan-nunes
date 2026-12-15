@@ -76,6 +76,7 @@ FILMS = [
     ("electrolux", "instalacao", k("media16-142.mp4"), 24),
     ("super-geeks", "level-up", k("media15-127.mp4"), 24),
     ("tele-sena", "natal", k("media8-51.mp4"), 24),
+    ("jsl", "filme", os.path.expanduser("~/Desktop/LOGISTICAMENTE FALANDO V4_NOVA TRILHA.mov"), 28, 13),  # fora do acervo: entregue pelo Renan em 2026-12-15
 ]
 
 # (case, id, fonte, início, duração) -> loop mudo para home/case
@@ -223,14 +224,14 @@ def out(case, name):
 
 def skip(p): return os.path.exists(p) and not FORCE
 
-def film(case, id, src, crf):
+def film(case, id, src, crf, capa=1.5):  # capa: segundo do filme usado como pôster
     o = out(case, f"{id}.mp4")
     if not skip(o):  # mantém a proporção original; limita a 1920 de largura; som preservado
         run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", src, "-vf", "scale='min(1920,iw)':-2,format=yuv420p",
              "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", o])
     p = out(case, f"{id}-poster.jpg")
     if not skip(p):
-        run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", "1.5", "-i", src, "-frames:v", "1", "-vf", "scale='min(1600,iw)':-2", "-q:v", "4", p])
+        run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", str(capa), "-i", src, "-frames:v", "1", "-vf", "scale='min(1600,iw)':-2", "-q:v", "4", p])
 
 def loop(case, id, src, ss, dur):
     for w, suf in ((1280, ""), (720, "-sm")):
