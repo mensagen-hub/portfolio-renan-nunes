@@ -1,14 +1,11 @@
 [
-  {"ate": 3.5, "case": "consorcio-vw", "rotulo": "Consórcio Volkswagen — Vire a chave"},
-  {"ate": 7.0, "case": "giraffas", "rotulo": "Giraffas — Nem Big, nem King"},
-  {"ate": 10.2, "case": "eqi", "rotulo": "EQI Investimentos — Precisão em cada escolha"},
-  {"ate": 13.47, "case": "roku", "rotulo": "Roku — Oi, eu sou o Roky"},
-  {"ate": 15.27, "case": "embracon-melhor-lance", "rotulo": "Embracon — Oscar Schmidt"},
-  {"ate": 16.77, "case": "embracon-cafu", "rotulo": "Embracon — Cafu, é sempre o melhor lance"},
-  {"ate": 20.17, "case": "starbucks-dc", "rotulo": "Starbucks × DC — Um café para cada herói"},
-  {"ate": 23.57, "case": "decathlon", "rotulo": "Decathlon — Adote um esporte"},
-  {"ate": 27.27, "case": "thinkseg-maio-amarelo", "rotulo": "Thinkseg — Maio Amarelo"},
-  {"ate": 29.07, "case": "multi", "rotulo": "Multi — Multi H 5G"},
-  {"ate": 31.37, "case": "epson-one-experience", "rotulo": "Epson — One Experience"},
-  {"ate": 32.97, "case": "tele-sena", "rotulo": "Tele Sena — Super Porquinho"}
+  {"ate": 1.9, "case": "thinkseg-maio-amarelo", "rotulo": "Thinkseg — Maio Amarelo"},
+  {"ate": 3.7, "case": "multi", "rotulo": "Multi — Multi H 5G"},
+  {"ate": 5.2, "case": "embracon-cafu", "rotulo": "Embracon — Cafu, é sempre o melhor lance"},
+  {"ate": 6.9, "case": "eqi", "rotulo": "EQI Investimentos — Precisão em cada escolha"},
+  {"ate": 8.9, "case": "giraffas", "rotulo": "Giraffas — Nem Big, nem King"},
+  {"ate": 11.2, "case": "epson-one-experience", "rotulo": "Epson — One Experience"},
+  {"ate": 12.8, "case": "tele-sena", "rotulo": "Tele Sena — Super Porquinho"},
+  {"ate": 14.8, "case": "consorcio-vw", "rotulo": "Consórcio Volkswagen — Vire a chave"},
+  {"ate": 16.6, "case": "thinkseg-maio-amarelo", "rotulo": "Thinkseg — Maio Amarelo"}
 ]
