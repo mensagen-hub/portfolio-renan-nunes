@@ -3219,11 +3219,6 @@
   "h": 1080,
   "d": 0
  },
- "media/banco-daycoval/mini.jpg": {
-  "w": 720,
-  "h": 406,
-  "d": 0
- },
  "media/consorcio-vw/mini.jpg": {
   "w": 720,
   "h": 406,
@@ -3322,6 +3317,11 @@
  "media/jsl/mini.jpg": {
   "w": 720,
   "h": 402,
+  "d": 0
+ },
+ "media/banco-daycoval/mini.jpg": {
+  "w": 720,
+  "h": 406,
   "d": 0
  },
  "media/daycoval-fgts/mini.jpg": {

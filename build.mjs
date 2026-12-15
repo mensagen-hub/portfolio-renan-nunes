@@ -165,7 +165,7 @@ const comparador = (b, c, a, r, ra = 'Render 3D', rb = 'Evento') => `<div class=
 function projeto(s, i) {
   const c = s.c, href = `trabalhos/${c.slug}/${IDX}`, principal = s.midia || c.capa
   const img = (f, cls, alt = '') => `<img class="${cls}" src="${checa(m(c, f))}"${dim(m(c, f))} alt="${esc(alt)}" loading="lazy" decoding="async">`
-  const loop = cls => video('', m(c, c.loop + '.mp4'), cls, m(c, principal))
+  const loop = cls => video('', m(c, (typeof s.filme === 'string' ? s.filme : c.loop) + '.mp4'), cls, m(c, principal))
   const rotulo = `${c.cliente}: ${c.titulo}`
   let midia
   if (s.comp === 'cine') midia = `<div class="proj__fundo">${c.loop ? loop('') : img(principal, '', rotulo)}</div>`

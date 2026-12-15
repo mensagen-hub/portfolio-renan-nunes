@@ -47,12 +47,13 @@ export const pessoa = {
 // comp: cine (filme em tela cheia) · cor (fundo na cor da campanha, uma peça em destaque) · meia (peça em 60% da tela, texto no resto)
 //       trio (três peças em composição assimétrica) · compara (render × evento, arrastável)
 // midia: imagem principal (sem `midia`, usa a capa). pecas: imagens de apoio. curto: título reduzido só para a home.
+// filme: true põe o loop do case na peça principal; com um nome, usa esse arquivo no lugar do loop do case.
 // espelha: troca o lado de texto e peça em `cor` e `meia`, para dois blocos seguidos não repetirem o mesmo lado.
 export const selecao = [
   { slug: 'consorcio-vw', comp: 'meia', filme: true },
   { slug: 'roku', comp: 'cor', midia: 'roku-129.webp', pecas: ['roku-131.webp', 'roku-143.webp'] },
   { slug: 'eqi', comp: 'cine' },
-  { slug: 'giraffas', comp: 'trio', midia: 'pescocar-kv.webp', pecas: ['e-o-bixo.webp', 'nem-big.webp'] },
+  { slug: 'giraffas', comp: 'trio', midia: 'nem-big.webp', filme: 'nem-big-loop', pecas: ['e-o-bixo.webp', 'pescocar-kv.webp'] },
   { slug: 'starbucks-dc', comp: 'cor', espelha: true, midia: 'trio.webp', pecas: ['batman.webp', 'flash.webp', 'superman.webp'] },
   { slug: 'thinkseg-maio-amarelo', comp: 'cine', selo: 'Ouro no Maio Amarelo' },
   { slug: 'epson-one-experience', comp: 'compara', selo: '7 categorias no Prêmio Caio' },

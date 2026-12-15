@@ -87,6 +87,7 @@ LOOPS = [
     ("embracon-sonhar", "loop", a("Step 10 - Campanha Institucional.mp4"), 24.0, 6.0),
     ("epson-one-experience", "loop", a("EPSON/Projeto 3D One Experience.mp4"), 44.0, 9.0),
     ("giraffas", "loop", a("GIRAFFAS 2/Comp 2.mov"), 0.0, 1.5),
+    ("giraffas", "nem-big-loop", a("GIRAFFAS 2/media7.mp4"), 0.0, 8.2),  # peça principal na home; para antes da tela laranja
     ("thinkseg-maio-amarelo", "loop", a("thinkseg/Pedal Seguro - Maio Amarelo.mp4"), 21.0, 6.0),
     ("banco-daycoval", "loop", k("media10-67.mp4"), 0.0, 5.0),
     ("marba", "loop", a("MARBA/media3.mov"), 4.0, 5.0),
