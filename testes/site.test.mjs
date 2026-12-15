@@ -253,6 +253,20 @@ try {
     certo(await pg.js(`!document.querySelector('[data-pausa]').hidden`), 'sem botão para iniciar o vídeo')
     await pg.midia({ 'prefers-reduced-motion': 'no-preference' })
   })
+  await teste('mouse: a letra afina sem mexer no título, a peça sob o cursor vem à frente e tudo volta quando o mouse sai', async () => {
+    await pg.tamanho(1440, 900); await pg.vai(U, { ocioso: 1600 })
+    const anda = async (x, y) => { await pg.cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }); await pg.espera(700) }
+    const caixas = s => pg.js(`[...document.querySelectorAll('${s} .pl')].flatMap(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height] })`)
+    const meio = s => pg.js(`(r => [r.left + r.width / 2, r.top + r.height / 2])(document.querySelector('${s}').getBoundingClientRect())`)
+    const antes = await caixas('.abre h1'); await anda(...await meio('.abre h1'))
+    const depois = await caixas('.abre h1'), l = await pg.js(`({ finas: [...document.querySelectorAll('.abre .lt')].filter(e => e.style.fontWeight && e.style.fontWeight < 700).length, nome: document.querySelector('.abre h1').getAttribute('aria-label') })`)
+    certo(l.finas > 0, 'nenhuma letra afinou'); igual(l.nome, 'Renan Nunes', 'nome lido pelo leitor de tela')
+    certo(antes.every((v, i) => Math.abs(v - depois[i]) < .5), 'o título mudou de lugar ou de tamanho')
+    await pg.js(`document.documentElement.style.scrollBehavior = 'auto'; document.getElementById('roku').scrollIntoView()`); await pg.espera(1700)
+    await anda(...await meio('#roku .proj__peca--1')); igual(await pg.js(`[...document.querySelectorAll('.foco')].map(e => e.className).join()`), 'proj__peca proj__peca--1 foco', 'peça em foco')
+    await anda(...await meio('#roku .proj__frase')); igual(await pg.js(`document.querySelectorAll('.foco').length`), 0, 'a peça ficou em foco depois de o mouse sair')
+    await pg.vai(U, { ocioso: 300 })
+  })
   await teste('com movimento ligado, toda entrada termina visível (home e um case longo, desktop e celular)', async () => {
     for (const [w, h] of [[1440, 900], [390, 844]]) for (const c of ['', 'trabalhos/roku/', 'trabalhos/jsl/']) {
       await pg.tamanho(w, h); await pg.vai(U + c, { ocioso: 300 })

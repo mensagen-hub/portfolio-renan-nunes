@@ -57,7 +57,7 @@ const ICO = {
   fecha: '<path d="M6 6l12 12M18 6 6 18"/>', grade: '<path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/>', lista: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   busca: '<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/>', copia: '<path d="M9 9h11v11H9zM5 15V4h11"/>', ok: '<path d="m5 12.5 4.5 4.5L19 7"/>', mais: '<path d="M12 5v14M5 12h14"/>',
 }
-const ico = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">${ICO[n]}</svg>`
+const ico = n => `<svg class="ico ico--${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">${ICO[n]}</svg>`
 // monograma R (redesenhado em vetor a partir da capa do R_.key); inline para herdar a cor do texto e poder ser traçado na entrada
 const LOGO = readFileSync('assets/logo-r.svg', 'utf8').replace('<svg ', '<svg class="logo" aria-hidden="true" focusable="false" ').replace('<path ', '<path pathLength="1" ')
 
@@ -311,7 +311,7 @@ function pagina(c, i) {
     <a class="vizinhos__todos" href="${casa(b)}#indice">${ico('grade')}<span>Todos os projetos</span></a>
     <a href="${b}trabalhos/${prox.slug}/${IDX}" rel="next" data-tecla="ArrowRight"><span><small>Próximo</small>${esc(prox.cliente)}</span>${ico('seta')}</a>
   </nav>`
-  const seguinte = `<a class="proximo" data-ve href="${b}trabalhos/${prox.slug}/${IDX}" style="--cor:${fundoDe(prox)};--tinta:${tintaDe(prox)}"><span class="proximo__txt"><span class="rot">Próximo projeto</span><strong>${pal(prox.titulo)}</strong><em>${esc(prox.cliente)}</em></span><img src="${b}${mini(prox)}"${dim(mini(prox))} alt="" loading="lazy" decoding="async"></a>`
+  const seguinte = `<a class="proximo" data-ve href="${b}trabalhos/${prox.slug}/${IDX}" style="--cor:${fundoDe(prox)};--tinta:${tintaDe(prox)}"><span class="proximo__txt"><span class="rot">Próximo projeto</span><strong>${pal(prox.titulo)}</strong><em>${esc(prox.cliente)}</em></span><span class="proximo__img"><img src="${b}${mini(prox)}"${dim(mini(prox))} alt="" loading="lazy" decoding="async"></span></a>`
   const desc = (c.frase ? c.frase + ' ' : '') + c.ideia
   const html = head(b, { titulo: `${c.cliente}: ${c.titulo} | ${P.nome}`, desc: desc.length > 158 ? desc.slice(0, 157).replace(/\s+\S*$/, '') + '…' : desc, img: og(c), url: `trabalhos/${c.slug}/`,
     dados: { '@type': 'CreativeWork', name: `${c.cliente}: ${c.titulo}`, headline: c.titulo, description: c.ideia, genre: c.formato, inLanguage: 'pt-BR', image: SITE ? `${SITE}/${m(c, 'og.jpg')}` : undefined, url: SITE ? `${SITE}/trabalhos/${c.slug}/` : undefined,

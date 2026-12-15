@@ -60,7 +60,10 @@ const toca = v => v.play().catch(() => {})  // autoplay negado pelo navegador n�
     v.addEventListener('error', () => { bt.hidden = true; v.classList.remove('toca') })  // sem vídeo, o pôster segura a abertura
     v.addEventListener('timeupdate', () => {
       const k = cortes.find(c => v.currentTime < c.ate) || cortes[0]
-      if (eloTxt.textContent !== k.rotulo) { eloTxt.textContent = k.rotulo; elo.href = k.href }
+      if (eloTxt.textContent !== k.rotulo) {
+        eloTxt.textContent = k.rotulo; elo.href = k.href
+        if (!reduz) eloTxt.animate([{ translate: '0 .9em', opacity: 0 }, {}], { duration: 450, easing: 'cubic-bezier(.16, 1, .3, 1)' })
+      }
     })
     bt.hidden = false
     bt.addEventListener('click', () => { if (v.paused) { pausadoPorMim = false; carrega(); toca(v) } else { pausadoPorMim = true; v.pause() } })
@@ -92,6 +95,12 @@ const toca = v => v.play().catch(() => {})  // autoplay negado pelo navegador n�
     if (c) { c.classList.add('dica'); c.style.setProperty('--x', '34%'); setTimeout(() => c.style.setProperty('--x', '50%'), 750); setTimeout(() => c.classList.remove('dica'), 1500) }
   }), { rootMargin: '0px 0px -14% 0px' })  // sem limiar de área: bloco mais alto que a tela também é revelado
   $$('[data-proj], [data-surge], [data-ve]').forEach(el => visto.observe(el))
+}
+
+// ---------- sinais de vida: os movimentos contínuos só rodam com o bloco na tela ----------
+if (!reduz) {
+  const viva = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('viva', e.isIntersecting)))
+  $$('.abre, .proj--cor, .proj--trio, .faixa, .filme__play').forEach(el => viva.observe(el))
 }
 
 // ---------- comparador ----------
@@ -244,32 +253,75 @@ document.addEventListener('keydown', e => {
   addEventListener('pageshow', limpa)  // voltou pelo histórico: a miniatura deixa de ser "capa"
 }
 
-// ---------- etiqueta que acompanha o mouse: diz o que o clique faz ----------
+// ---------- mouse: etiqueta que diz o que o clique faz, luz que segue o cursor, imagem que acompanha e letra que afina ----------
 if (!reduz && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const alvos = [['.botao, .elo, button:not(.filme__play), input:not([type="range"]), .topo, .abre__corte, .luz', ''], ['[data-compara]', 'Arraste'], ['[data-proj]', 'Ver case'], ['.indice__itens a', 'Abrir'],
     ['.filme__play', 'Assistir'], ['a.amplia', 'Ampliar'], ['.proximo', 'Próximo case'], ['.faixa', 'Ver índice']]
-  const mira = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'mira', innerHTML: '<span></span>' }))
-  mira.setAttribute('aria-hidden', 'true')
-  const txt = mira.firstChild
-  let x = 0, y = 0, tx = 0, ty = 0, rodando = false, dentro = false
+  const novo = classe => { const d = Object.assign(document.createElement('div'), { className: classe }); d.setAttribute('aria-hidden', 'true'); return d }
+  const mira = document.body.appendChild(novo('mira')), txt = mira.appendChild(document.createElement('span')), facho = novo('facho')
+  let x = 0, y = 0, tx = 0, ty = 0, rodando = false, dentro = false, palco = null, host = null, foco = null, titulo = null
+
+  // título sob o mouse: cada letra ganha uma caixa com a largura que já tinha, então ela afina sem empurrar a vizinha
+  const titulos = $$('.abre h1, .case-topo h1, .proj h2, .indice h2, .sobre__lema, .contato h2').map(el => ({ el }))
+  const separa = t => {
+    const fs = parseFloat(getComputedStyle(t.el).fontSize), nome = t.el.textContent.trim().replace(/\s+/g, ' '), palavras = $$('.pl > span', t.el).filter(p => !p.closest('em'))
+    const medidas = palavras.map(p => {
+      const no = p.firstChild, r = document.createRange(), escala = p.getBoundingClientRect().width / p.offsetWidth || 1
+      let k = 0
+      return [...no.data].map(c => { r.setStart(no, k); r.setEnd(no, k += c.length); return [c, r.getBoundingClientRect().width / (Math.abs(escala - 1) < .01 ? 1 : escala) / fs] })
+    })
+    t.letras = palavras.flatMap((p, n) => {
+      const ls = medidas[n].map(([c, l]) => { const s = document.createElement('span'); s.className = 'lt'; s.textContent = c; s.style.width = l.toFixed(4) + 'em'; return s })
+      p.replaceChildren(...ls); p.style.whiteSpace = 'nowrap'
+      return ls
+    });
+    ($('a', t.el) || t.el).setAttribute('aria-label', nome)  // leitor de tela continua ouvindo a palavra, não as letras
+  }
+  const solta = () => { titulo?.letras.forEach(l => l.style.fontWeight = ''); titulo = null }
+  const perto = () => titulos.find(({ el }) => { const r = el.getBoundingClientRect(); return tx > r.left - 90 && tx < r.right + 90 && ty > r.top - 90 && ty < r.bottom + 90 && el.closest('.visto, .visivel, .abre, .case-topo') })
+  const afina = () => {
+    const raio = Math.max(150, titulo.el.offsetHeight * .7)
+    titulo.letras.map(l => { const r = l.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) })
+      .forEach((d, n) => { const f = Math.max(0, 1 - d / raio); titulo.letras[n].style.fontWeight = f ? Math.round(850 - 550 * f * (2 - f)) : '' })
+  }
+
   const anda = () => {
     x += (tx - x) * .2; y += (ty - y) * .2
     mira.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`
+    if (palco) { const r = palco.getBoundingClientRect(); facho.style.translate = `${(x - r.left).toFixed(1)}px ${(y - r.top).toFixed(1)}px` }
+    if (titulo) afina()
     rodando = Math.abs(tx - x) + Math.abs(ty - y) > .3
     if (rodando) requestAnimationFrame(anda)
   }
+  const acorda = () => { if (!rodando) { rodando = true; requestAnimationFrame(anda) } }
   const le = el => {
-    const r = el?.closest ? (alvos.find(([s]) => el.closest(s)) || [])[1] : ''
-    if (r) txt.textContent = r
+    el = el?.closest ? el : null
+    const r = el ? (alvos.find(([s]) => el.closest(s)) || [])[1] : ''
+    if (r && r !== txt.textContent) { txt.textContent = r; if (mira.classList.contains('on')) txt.animate([{ opacity: .3 }, {}], 250) }
     mira.classList.toggle('on', !!r)
+    mira.classList.toggle('vira', tx > innerWidth - 190)
+    // luz do projetor: um elemento só, que muda de sala com o mouse
+    const p = el?.closest('.proj:not(.proj--cine), .indice, .contato, .proximo') || null
+    if (p !== palco) { palco = p; facho.classList.remove('on'); if (p) { p.prepend(facho); facho.offsetWidth; facho.classList.add('on') } }
+    // posição do mouse dentro do alvo (-1 a 1)
+    const h = el?.closest('.indice__itens a, .amplia, .filme__play, .proximo, .sobre__foto, .proj, .abre') || null
+    if (h !== host) { host?.style.removeProperty('--mx'); host?.style.removeProperty('--my'); host = h }
+    if (h) { const q = h.getBoundingClientRect(); h.style.setProperty('--mx', ((tx - q.left) / q.width * 2 - 1).toFixed(3)); h.style.setProperty('--my', ((ty - q.top) / q.height * 2 - 1).toFixed(3)) }
+    // peça da seleção sob o mouse: o link do título cobre o bloco, então quem responde é a posição, não o :hover
+    const f = h?.matches('.proj--cor, .proj--trio') ? document.elementsFromPoint(tx, ty).find(e => e.matches('.proj__peca') && h.contains(e)) || null : null  // h.contains: na pilha, o projeto de baixo também está sob o mouse
+    if (f !== foco) { foco?.classList.remove('foco'); f?.classList.add('foco'); foco = f }
+    const t = el && !el.closest('.topo, .luz') ? perto() || null : null
+    if (t !== titulo) { if (titulo) solta(); if (t && document.fonts.status === 'loaded') { if (!t.letras) separa(t); titulo = t } }
+    acorda()
   }
+  let lido = false
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return
     if (!dentro) { x = e.clientX; y = e.clientY; dentro = true }  // primeira leitura: nasce onde o mouse está, sem atravessar a tela
-    tx = e.clientX; ty = e.clientY; le(e.target)
-    if (!rodando) { rodando = true; requestAnimationFrame(anda) }
+    tx = e.clientX; ty = e.clientY
+    if (!lido) { lido = true; requestAnimationFrame(() => { lido = false; if (dentro) le(document.elementFromPoint(tx, ty)) }) }  // uma leitura por quadro, por mais rápido que o mouse ande
   }, { passive: true })
   document.addEventListener('rolou', () => dentro && le(document.elementFromPoint(tx, ty)))  // a página andou sob o mouse parado
-  document.documentElement.addEventListener('pointerleave', () => { dentro = false; mira.classList.remove('on') })
+  document.documentElement.addEventListener('pointerleave', () => { dentro = false; le(null) })
   addEventListener('pointerdown', () => mira.classList.remove('on'))
 }

@@ -34,7 +34,9 @@ Números, ordem e contagens são calculados. Nada é escrito à mão.
 - **Pilha:** no computador, a abertura e cada projeto ficam parados no topo enquanto o bloco seguinte sobe por cima (`.cena` + `position: sticky`). A rolagem é a do navegador; nada é travado. Fica desligada no celular, com movimento reduzido e sem JavaScript.
 - **Títulos:** `pal()` no `build.mjs` separa o título em palavras; cada uma sobe de trás de uma máscara quando o bloco entra na tela.
 - **Entradas:** `data-proj`, `data-surge` e `data-ve` marcam o que é revelado ao entrar na tela. Tudo depende de `<html class="anima">`, que o script põe e tira: sem script, o conteúdo já nasce visível.
-- **Faixa de marcas e fundos:** andam só com a rolagem (`--p`), nunca sozinhos.
+- **Faixa de marcas e fundos:** andam com a rolagem (`--p`). A faixa também deriva devagar sozinha e para com o mouse em cima.
+- **Resposta ao mouse:** tudo em "resposta ao mouse e sinais de vida", no `assets/site.css`, e no último bloco do `assets/site.js`. Três ideias: a luz que segue o cursor (`.facho`), o fio laranja que corre por baixo do item, e a letra que afina perto do mouse (`.lt`). O movimento acontece dentro da moldura; nada sai da grade.
+- **Movimentos contínuos:** só rodam com o bloco na tela (classe `.viva`) e somem com movimento reduzido.
 - **Etiqueta do mouse:** só com mouse e sem movimento reduzido; a lista de alvos e textos está no fim do `assets/site.js`.
 - **Trabalho que não foi ao ar:** escreva `Proposta` no `formato`. O site mostra o selo no índice e no case.
 - **Regra editorial:** só afirmar o que está documentado. O que falta vai em `confirmar` e cai em `_producao/pendencias.txt`.
