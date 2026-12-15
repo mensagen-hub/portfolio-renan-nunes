@@ -61,7 +61,7 @@ export const selecao = [
 ]
 
 // Índice: estes sobem para logo depois do case indicado. O resto segue a ordem de `destaques` e `arquivo`.
-export const sobem = { depoisDe: 'starbucks-dc', slugs: ['embracon-sonhar', 'sata', 'jsl', 'marba', 'banco-daycoval'] }
+export const sobem = { depoisDe: 'starbucks-dc', slugs: ['embracon-sonhar', 'sata', 'jsl', 'marba', 'decathlon', 'embracon-cafu', 'embracon-melhor-lance', 'tele-sena-larissa', 'tele-sena-zeca', 'banco-daycoval'] }
 
 // Abertura da home: cortes no movimento. Tempos batem com hero() em _producao/media.py.
 export const abertura = [

@@ -3264,6 +3264,31 @@
   "h": 406,
   "d": 0
  },
+ "media/decathlon/mini.jpg": {
+  "w": 720,
+  "h": 406,
+  "d": 0
+ },
+ "media/embracon-cafu/mini.jpg": {
+  "w": 720,
+  "h": 406,
+  "d": 0
+ },
+ "media/embracon-melhor-lance/mini.jpg": {
+  "w": 720,
+  "h": 406,
+  "d": 0
+ },
+ "media/tele-sena-larissa/mini.jpg": {
+  "w": 720,
+  "h": 406,
+  "d": 0
+ },
+ "media/tele-sena-zeca/mini.jpg": {
+  "w": 720,
+  "h": 406,
+  "d": 0
+ },
  "media/banco-daycoval/mini.jpg": {
   "w": 720,
   "h": 406,
@@ -3279,27 +3304,7 @@
   "h": 480,
   "d": 0
  },
- "media/embracon-cafu/mini.jpg": {
-  "w": 720,
-  "h": 406,
-  "d": 0
- },
  "media/accor-rugby/mini.jpg": {
-  "w": 720,
-  "h": 406,
-  "d": 0
- },
- "media/tele-sena-larissa/mini.jpg": {
-  "w": 720,
-  "h": 406,
-  "d": 0
- },
- "media/decathlon/mini.jpg": {
-  "w": 720,
-  "h": 406,
-  "d": 0
- },
- "media/embracon-melhor-lance/mini.jpg": {
   "w": 720,
   "h": 406,
   "d": 0
@@ -3307,11 +3312,6 @@
  "media/tele-sena/mini.jpg": {
   "w": 720,
   "h": 720,
-  "d": 0
- },
- "media/tele-sena-zeca/mini.jpg": {
-  "w": 720,
-  "h": 406,
   "d": 0
  },
  "media/electrolux-lava-loucas/mini.jpg": {
