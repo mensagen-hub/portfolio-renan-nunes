@@ -30,7 +30,7 @@ Números, ordem e contagens são calculados. Nada é escrito à mão.
 - **Filtros do índice:** saem do campo `formato` (lista `CATS` no `build.mjs`). Categoria sem projeto não aparece.
 
 ## Alinhamento e movimento
-- **Grade dos projetos da home:** texto e peça ocupam a mesma linha do grid, então começam e terminam na mesma altura (título no topo da peça; papel e botão na base). Em tela larga e baixa, `--lat` estreita a composição para ela caber inteira numa tela.
+- **Grade dos projetos da home:** texto e peça são centrados no mesmo eixo. Título, frase, papel e botão formam um bloco só, no meio da altura. Em tela larga e baixa, `--lat` estreita a composição para ela caber inteira numa tela.
 - **Pilha:** no computador, a abertura e cada projeto ficam parados no topo enquanto o bloco seguinte sobe por cima (`.cena` + `position: sticky`). A rolagem é a do navegador; nada é travado. Fica desligada no celular, com movimento reduzido e sem JavaScript.
 - **Títulos:** `pal()` no `build.mjs` separa o título em palavras; cada uma sobe de trás de uma máscara quando o bloco entra na tela.
 - **Entradas:** `data-proj`, `data-surge` e `data-ve` marcam o que é revelado ao entrar na tela. Tudo depende de `<html class="anima">`, que o script põe e tira: sem script, o conteúdo já nasce visível.

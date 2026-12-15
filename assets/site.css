@@ -115,8 +115,8 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 }
 
 /* ---------- seleção: oito projetos, cinco composições ----------
-   Regra de alinhamento: texto e peça dividem a mesma linha do grid, então começam e terminam na mesma altura.
-   O título encosta no topo da peça; papel e botão encostam na base. Nada flutua. */
+   Regra de alinhamento: texto e peça são centrados no mesmo eixo, na altura livre abaixo da linha do cliente.
+   Título, frase, papel e botão formam um bloco só: o botão nunca fica sozinho no pé da tela. */
 .proj { position: relative; isolation: isolate; overflow: clip; min-height: 100svh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--g);
   --lat: max(var(--m), calc(50vw - 75svh));  /* tela larga e baixa: a composição estreita para caber inteira numa tela; o fundo segue de ponta a ponta */
   --pe: clamp(2rem, 6vh, 4rem);
@@ -130,28 +130,28 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 .proj:has(h2 a:focus-visible) { outline: 2px solid currentColor; outline-offset: -6px; }
 .proj__frase { margin: var(--s4) 0 0; max-width: 30ch; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.4; letter-spacing: -.012em; }
 .proj__selo { display: inline-block; margin: var(--s4) 0 0; padding: .45rem .7rem; border: 1px solid currentColor; font-weight: 650; font-size: .85rem; letter-spacing: .01em; }
-.proj__pe { margin-top: auto; padding-top: var(--s5); }
+.proj__pe { padding-top: var(--s5); }
 .proj__papel { margin: 0 0 var(--s5); max-width: 38ch; font-size: .95rem; line-height: 1.4; }
 .proj__papel .rot { display: block; color: inherit; opacity: .8; }
 .proj:hover .botao { background: var(--btn, var(--papel)); color: var(--btn-tinta, var(--preto)); border-color: var(--btn, var(--papel)); }
 .proj:hover .botao .ico { transform: translateX(4px); }
-/* texto ao lado da peça: coluna da altura da peça, título em cima, rodapé embaixo */
-.proj--cor .proj__texto, .proj--meia .proj__texto, .proj--compara .proj__texto { display: flex; flex-direction: column; align-items: flex-start; }
-.proj--cor h2, .proj--meia h2, .proj--compara h2 { margin-top: -.075em; }  /* a entrelinha fechada deixa um resto acima das maiúsculas: sem ele, o topo da letra bate no topo da peça */
+/* texto e peça ocupam a mesma área e se centram nela */
+.proj:not(.proj--trio) .proj__texto { grid-row: 2 / span 2; align-self: center; }
+.proj--cor .proj__pecas, .proj--compara .proj__pecas { grid-row: 2 / span 2; align-self: center; }
 
-/* cine: o filme em tela cheia; texto só no terço de baixo, sobre o escuro */
+/* cine: o filme em tela cheia; texto à esquerda, sobre o escuro */
 .proj--cine { color: #fff; background: #000; height: 100svh; }
 .proj--cine .proj__fundo { position: absolute; inset: 0; z-index: -2; scale: var(--barras, 1); }  /* --barras: filme com tarjas pretas embutidas é ampliado até elas saírem do quadro */
 .proj--cine .proj__fundo > * { width: 100%; height: 100%; object-fit: cover; }
-.proj--cine::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.6), transparent 24%), linear-gradient(15deg, rgba(0,0,0,.88) 6%, rgba(0,0,0,.45) 36%, transparent 60%); }
-.proj--cine .proj__texto { grid-column: 1 / span 7; grid-row: 3; }
+.proj--cine::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.6), transparent 24%), linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.5) 38%, transparent 68%); }
+.proj--cine .proj__texto { grid-column: 1 / span 7; }
 .proj--cine h2 { font-size: clamp(2.6rem, min(8vw, 12svh), 8rem); }
 .proj--cine .proj__selo { background: var(--cor); color: var(--tinta); border-color: var(--cor); }
 
 /* cor: fundo na cor da campanha; a peça principal inteira, sem corte, e as de apoio embaixo */
 .proj--cor { background: var(--cor); color: var(--tinta); --btn: var(--tinta); --btn-tinta: var(--cor); }
-.proj--cor .proj__texto { grid-column: 1 / span 4; grid-row: 3; }
-.proj--cor .proj__pecas { grid-column: 6 / -1; grid-row: 3; display: flex; flex-wrap: wrap; gap: var(--g); }
+.proj--cor .proj__texto { grid-column: 1 / span 4; }
+.proj--cor .proj__pecas { grid-column: 6 / -1; display: flex; flex-wrap: wrap; gap: var(--g); }
 .proj--cor.proj--par .proj__texto { grid-column: 9 / -1; }
 .proj--cor.proj--par .proj__pecas { grid-column: 1 / span 7; }
 .proj--cor .proj__peca--0 { flex: 1 0 100%; width: 100%; }
@@ -162,27 +162,29 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
 .proj--meia { background: var(--cor); color: var(--tinta); --btn: var(--tinta); --btn-tinta: var(--cor); }
 .proj--meia .proj__pecas { grid-column: 1 / span 7; grid-row: 2 / span 2; position: relative; overflow: hidden; margin: 0 0 calc(-1 * var(--pe)) calc(-1 * var(--lat)); min-height: 50svh; }
 .proj--meia .proj__peca--0 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.proj--meia .proj__texto { grid-column: 9 / -1; grid-row: 2 / span 2; }
+.proj--meia .proj__texto { grid-column: 9 / -1; }
 .proj--meia.proj--par .proj__pecas { grid-column: 6 / -1; margin: 0 calc(-1 * var(--lat)) calc(-1 * var(--pe)) 0; }
 .proj--meia.proj--par .proj__texto { grid-column: 1 / span 4; }
 
 /* trio: papel claro; o KV em oito colunas, duas peças empilhadas nas outras quatro, na mesma altura dele */
-.proj--trio { background: var(--papel); color: var(--preto); --btn: var(--preto); --btn-tinta: var(--papel); grid-template-rows: auto auto minmax(0, 1fr); --lat: max(var(--m), calc(50vw - 66svh)); }
+.proj--trio { background: var(--papel); color: var(--preto); --btn: var(--preto); --btn-tinta: var(--papel); grid-template-rows: auto auto minmax(0, 1fr); --lat: max(var(--m), calc(50vw - 56svh)); }
 .proj--trio .proj__pecas, .proj--trio .proj__texto { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
 .proj--trio .proj__pecas { grid-row: 2; grid-template-rows: 1fr 1fr; row-gap: var(--g); }
 .proj--trio .proj__peca { width: 100%; }
 .proj--trio .proj__peca--0 { grid-column: 1 / span 8; grid-row: 1 / span 2; }
 .proj--trio .proj__peca:not(.proj__peca--0) { grid-column: 9 / -1; height: 0; min-height: 100%; object-fit: cover; }  /* altura 0 + mínimo de 100%: quem define a altura da linha é o KV */
-.proj--trio .proj__texto { grid-row: 3; align-self: end; margin-top: clamp(1.25rem, 4vh, 2.5rem); }
+.proj--trio .proj__texto { grid-row: 3; align-self: start; margin-top: clamp(1.25rem, 4vh, 2.5rem); }
 .proj--trio .proj__texto h2 { grid-column: 1 / span 8; grid-row: 1 / span 2; align-self: end; margin-bottom: -.1em; font-size: clamp(2.6rem, min(7.4vw, 11svh), 7.5rem); }
 .proj--trio .proj__frase, .proj--trio .proj__selo { grid-column: 9 / -1; grid-row: 1; margin-top: 0; }
-.proj--trio .proj__pe { grid-column: 9 / -1; grid-row: 2; align-self: end; }
+.proj--trio .proj__frase { font-size: clamp(1.1rem, min(1.5vw, 2.5svh), 1.4rem); }
+.proj--trio .proj__pe { grid-column: 9 / -1; grid-row: 2; align-self: end; padding-top: clamp(1rem, 2.5vh, 2rem); }
+.proj--trio .proj__papel { margin-bottom: clamp(1rem, 2.5vh, 2rem); }
 .proj--trio .botao { justify-self: start; }
 
 /* compara: o render vira evento; a régua é do visitante */
 .proj--compara { background: var(--grafite); color: var(--papel); }
-.proj--compara .proj__pecas { grid-column: 1 / span 8; grid-row: 3; position: relative; z-index: 4; }
-.proj--compara .proj__texto { grid-column: 9 / -1; grid-row: 3; }
+.proj--compara .proj__pecas { grid-column: 1 / span 8; position: relative; z-index: 4; }
+.proj--compara .proj__texto { grid-column: 9 / -1; }
 .proj--compara .proj__selo { border-color: var(--acento); }
 
 /* comparador */
@@ -216,7 +218,7 @@ h1 em, h2 em { font-style: normal; font-weight: 300; font-stretch: 125%; text-tr
   .proj--trio .proj__texto { display: block; margin-top: 0; }
   .proj--trio .proj__texto h2 { margin-bottom: 0; }
   .proj--trio .proj__frase { margin-top: var(--s4); }
-  .proj--cine .proj__texto { grid-column: 1 / -1; }
+  .proj.proj--cine .proj__texto { grid-column: 1 / -1; grid-row: 3; padding-bottom: 8svh; }
   .proj h2, .proj--cine h2, .proj--trio .proj__texto h2 { font-size: clamp(2.4rem, min(12.5vw, 11svh), 5rem); }
   .proj--cine::after { background: linear-gradient(180deg, rgba(0,0,0,.6), transparent 24%), linear-gradient(0deg, rgba(0,0,0,.9) 8%, rgba(0,0,0,.5) 42%, transparent 68%); }
 }
