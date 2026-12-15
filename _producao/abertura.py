@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Abertura v2 (ordem pedida pelo Renan): VW, Giraffas, EQI, Roku, Oscar e Cafu, Starbucks, Decathlon.
+# Abertura v2. Ordem pedida pelo Renan: VW, Giraffas, EQI, Roku, Oscar e Cafu, Starbucks, Decathlon; depois os demais que já estavam (só o rugby saiu).
 # uso, na raiz do projeto: python3 _producao/abertura.py h 29 30 && python3 _producao/abertura.py v 30
 # grava em media/abertura/ (vídeos e showreel.json); os pôsteres são o primeiro quadro de cada vídeo
 # plano: (case, rótulo, arquivo, início s | None = peça parada, quadros a 30 fps, recorte 16:9, recorte 9:16, zoom da peça parada)
@@ -7,6 +7,7 @@ import subprocess, sys, json
 M, O = 'media/', 'media/abertura/'
 VW, GI, EQ, RO = ('consorcio-vw', 'Consórcio Volkswagen — Vire a chave'), ('giraffas', 'Giraffas — Nem Big, nem King'), ('eqi', 'EQI Investimentos — Precisão em cada escolha'), ('roku', 'Roku — Oi, eu sou o Roky')
 OS, CA = ('embracon-melhor-lance', 'Embracon — Oscar Schmidt'), ('embracon-cafu', 'Embracon — Cafu, é sempre o melhor lance')
+TH, MU, EP, TS = ('thinkseg-maio-amarelo', 'Thinkseg — Maio Amarelo'), ('multi', 'Multi — Multi H 5G'), ('epson-one-experience', 'Epson — One Experience'), ('tele-sena', 'Tele Sena — Super Porquinho')
 SB, DE = ('starbucks-dc', 'Starbucks × DC — Um café para cada herói'), ('decathlon', 'Decathlon — Adote um esporte')
 P = [
   (VW, 'consorcio-vw/vire-a-chave.mp4', 8.75, 60, '1449:815:236:110', '458:815:385:110', 0),
@@ -29,6 +30,13 @@ P = [
   (DE, 'decathlon/kv2-03-skate.webp', None, 34, '2000:1124:0:1', '632:1124:1040:1', 1),
   (DE, 'decathlon/kv2-08-vitrine.webp', None, 34, '2000:1124:0:1', '632:1124:920:1', -1),
   (DE, 'decathlon/kv2-10-surfe.webp', None, 34, '2000:1124:0:1', '632:1124:1000:1', 1),
+  (TH, 'thinkseg-maio-amarelo/maio-amarelo.mp4', 23.85, 33, '948:534:200:94', '300:534:515:94', 0),
+  (TH, 'thinkseg-maio-amarelo/maio-amarelo.mp4', 25.85, 24, '948:534:80:94', '300:534:397:94', 0),
+  (TH, 'thinkseg-maio-amarelo/maio-amarelo.mp4', 86.96, 54, '948:534:166:94', '300:534:560:94', 0),
+  (MU, 'multi/lancamento.mp4', 1.30, 54, None, '405:720:430:0', 0),
+  (EP, 'epson-one-experience/highlights.mp4', 23.80, 34, '1120:630:0:40', '405:720:290:0', 0),
+  (EP, 'epson-one-experience/highlights.mp4', 129.05, 35, None, '405:720:358:0', 0),
+  (TS, 'tele-sena/super-porquinho.mp4', 148.47, 48, '1080:608:0:150', '608:1080:230:0', 0),
 ]
 if len(sys.argv) > 4: P = [p for p in P if p[0][0] in sys.argv[4].split(',')]  # só alguns cases, para conferir
 modo, crf = sys.argv[1], sys.argv[2]; crfsm = sys.argv[3] if len(sys.argv) > 3 else crf

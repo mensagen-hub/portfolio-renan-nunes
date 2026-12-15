@@ -6,5 +6,9 @@
   {"ate": 15.27, "case": "embracon-melhor-lance", "rotulo": "Embracon — Oscar Schmidt"},
   {"ate": 16.77, "case": "embracon-cafu", "rotulo": "Embracon — Cafu, é sempre o melhor lance"},
   {"ate": 20.17, "case": "starbucks-dc", "rotulo": "Starbucks × DC — Um café para cada herói"},
-  {"ate": 23.57, "case": "decathlon", "rotulo": "Decathlon — Adote um esporte"}
+  {"ate": 23.57, "case": "decathlon", "rotulo": "Decathlon — Adote um esporte"},
+  {"ate": 27.27, "case": "thinkseg-maio-amarelo", "rotulo": "Thinkseg — Maio Amarelo"},
+  {"ate": 29.07, "case": "multi", "rotulo": "Multi — Multi H 5G"},
+  {"ate": 31.37, "case": "epson-one-experience", "rotulo": "Epson — One Experience"},
+  {"ate": 32.97, "case": "tele-sena", "rotulo": "Tele Sena — Super Porquinho"}
 ]
