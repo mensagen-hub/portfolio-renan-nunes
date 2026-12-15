@@ -58,11 +58,18 @@ const ico = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="curre
 // monograma R (redesenhado em vetor a partir da capa do R_.key); inline para herdar a cor do texto e poder ser traçado na entrada
 const LOGO = readFileSync('assets/logo-r.svg', 'utf8').replace('<svg ', '<svg class="logo" aria-hidden="true" focusable="false" ').replace('<path ', '<path pathLength="1" ')
 
-// cor de texto legível sobre a cor da campanha quando o case não define `tinta` (contraste WCAG)
-const tintaDe = c => {
-  if (c.tinta) return c.tinta
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(c.cor.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
-  return (1.05 / (.2126 * r + .7152 * g + .0722 * b + .05)) >= 4.5 ? '#fff' : '#000'
+// contraste WCAG entre duas cores em hexadecimal (#rgb ou #rrggbb)
+const hex6 = h => h.length === 4 ? '#' + [...h.slice(1)].map(x => x + x).join('') : h
+const lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex6(h).slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }
+const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05) }
+// cor de texto legível sobre a cor da campanha quando o case não define `tinta`
+const tintaDe = c => c.tinta || (contraste('#fff', c.cor) >= 4.5 ? '#fff' : '#000')
+// fundo para texto pequeno: a cor da campanha, escurecida (ou clareada) só o necessário para o texto passar de 4,5:1
+const fundoDe = c => {
+  const tinta = tintaDe(c), alvo = lum(tinta) > .5 ? 0 : 255
+  let cor = hex6(c.cor)
+  for (let k = 0; k < 25 && contraste(tinta, cor) < 4.6; k++) cor = '#' + [1, 3, 5].map(i => Math.round(parseInt(cor.slice(i, i + 2), 16) * .96 + alvo * .04).toString(16).padStart(2, '0')).join('')
+  return cor
 }
 // categorias do índice, lidas do campo `formato`. Categoria sem projeto não aparece.
 const CATS = [
@@ -297,7 +304,7 @@ function pagina(c, i) {
     <a class="vizinhos__todos" href="${casa(b)}#indice">${ico('grade')}<span>Todos os projetos</span></a>
     <a href="${b}trabalhos/${prox.slug}/${IDX}" rel="next" data-tecla="ArrowRight"><span><small>Próximo</small>${esc(prox.cliente)}</span>${ico('seta')}</a>
   </nav>`
-  const seguinte = `<a class="proximo" href="${b}trabalhos/${prox.slug}/${IDX}" style="--cor:${prox.cor};--tinta:${tintaDe(prox)}"><span class="proximo__txt"><span class="rot">Próximo projeto</span><strong>${esc(prox.titulo)}</strong><em>${esc(prox.cliente)}</em></span><img src="${b}${mini(prox)}"${dim(mini(prox))} alt="" loading="lazy" decoding="async"></a>`
+  const seguinte = `<a class="proximo" href="${b}trabalhos/${prox.slug}/${IDX}" style="--cor:${fundoDe(prox)};--tinta:${tintaDe(prox)}"><span class="proximo__txt"><span class="rot">Próximo projeto</span><strong>${esc(prox.titulo)}</strong><em>${esc(prox.cliente)}</em></span><img src="${b}${mini(prox)}"${dim(mini(prox))} alt="" loading="lazy" decoding="async"></a>`
   const desc = (c.frase ? c.frase + ' ' : '') + c.ideia
   const html = head(b, { titulo: `${c.cliente}: ${c.titulo} | ${P.nome}`, desc: desc.length > 158 ? desc.slice(0, 157).replace(/\s+\S*$/, '') + '…' : desc, img: og(c), url: `trabalhos/${c.slug}/`,
     dados: { '@type': 'CreativeWork', name: `${c.cliente}: ${c.titulo}`, headline: c.titulo, description: c.ideia, genre: c.formato, inLanguage: 'pt-BR', image: SITE ? `${SITE}/${m(c, 'og.jpg')}` : undefined, url: SITE ? `${SITE}/trabalhos/${c.slug}/` : undefined,
