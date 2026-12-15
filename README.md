@@ -10,7 +10,7 @@ cd site-novo && node testes/servidor.mjs
 Abra http://localhost:4173/portfolio-renan-nunes/ (o mesmo subdiretório do GitHub Pages, então caminho quebrado aparece aqui antes de aparecer no ar).
 
 ## Estrutura
-- `content/projetos.mjs`: todo o texto. `pessoa` (bio, trajetória, prêmios, contato), `selecao` (os oito da home), `destaques` e `arquivo` (os 47 cases).
+- `content/projetos.mjs`: todo o texto. `pessoa` (bio, trajetória, prêmios, contato), `selecao` (os oito da home), `destaques` e `arquivo` (os 46 cases).
 - `build.mjs`: gera `index.html`, uma página por case em `trabalhos/<slug>/`, `sitemap.xml`, `robots.txt`, as miniaturas do índice (`media/<slug>/mini.jpg`) e as imagens de compartilhamento (`media/<slug>/og.jpg`).
 - `assets/site.css`, `assets/site.js`: design e comportamento. Sem framework e sem dependência.
 - `_producao/media.py`: gera filmes, loops e capas a partir do acervo original.
@@ -28,6 +28,14 @@ Números, ordem e contagens são calculados. Nada é escrito à mão.
 - **Incluir um case:** copie as peças para `R portifa/`, acrescente as linhas em `_producao/media.py` e rode `python3 _producao/media.py`; copie um objeto em `destaques` ou `arquivo`; rode o build. O case entra sozinho no índice, nos filtros, no anterior/próximo e no sitemap.
 - **Tirar um case:** apague o objeto. O endereço dele deixa de existir, então só faça isso de propósito.
 - **Filtros do índice:** saem do campo `formato` (lista `CATS` no `build.mjs`). Categoria sem projeto não aparece.
+
+## Alinhamento e movimento
+- **Grade dos projetos da home:** texto e peça ocupam a mesma linha do grid, então começam e terminam na mesma altura (título no topo da peça; papel e botão na base). Em tela larga e baixa, `--lat` estreita a composição para ela caber inteira numa tela.
+- **Pilha:** no computador, a abertura e cada projeto ficam parados no topo enquanto o bloco seguinte sobe por cima (`.cena` + `position: sticky`). A rolagem é a do navegador; nada é travado. Fica desligada no celular, com movimento reduzido e sem JavaScript.
+- **Títulos:** `pal()` no `build.mjs` separa o título em palavras; cada uma sobe de trás de uma máscara quando o bloco entra na tela.
+- **Entradas:** `data-proj`, `data-surge` e `data-ve` marcam o que é revelado ao entrar na tela. Tudo depende de `<html class="anima">`, que o script põe e tira: sem script, o conteúdo já nasce visível.
+- **Faixa de marcas e fundos:** andam só com a rolagem (`--p`), nunca sozinhos.
+- **Etiqueta do mouse:** só com mouse e sem movimento reduzido; a lista de alvos e textos está no fim do `assets/site.js`.
 - **Trabalho que não foi ao ar:** escreva `Proposta` no `formato`. O site mostra o selo no índice e no case.
 - **Regra editorial:** só afirmar o que está documentado. O que falta vai em `confirmar` e cai em `_producao/pendencias.txt`.
 - **Mídia com tarjas pretas dentro do arquivo:** campo `barras` no case (ver Thinkseg).
@@ -42,7 +50,7 @@ SITE_URL=https://mensagen-hub.github.io/portfolio-renan-nunes node build.mjs
 ## Testes
 Precisam só do Node 22+ e do Google Chrome instalado. Rode depois do build.
 ```
-node testes/site.test.mjs              # 37 verificações; sai com erro se alguma falhar
+node testes/site.test.mjs              # 38 verificações; sai com erro se alguma falhar
 node testes/telas.mjs testes/telas     # capturas nos tamanhos de referência, para revisão visual
 node testes/medidas.mjs                # LCP, CLS, peso e requisições em laboratório
 ```

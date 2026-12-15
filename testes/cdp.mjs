@@ -52,7 +52,7 @@ async function conecta(wsUrl) {
     },
     // clique de verdade (mouse) no centro do elemento: pega botão coberto por outra camada, o que el.click() esconde
     async clica(seletor) {
-      const p = await pg.js(`(() => { const e = document.querySelector(${JSON.stringify(seletor)}); if (!e) return null; e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } })()`)
+      const p = await pg.js(`(() => { const e = document.querySelector(${JSON.stringify(seletor)}); if (!e) return null; e.scrollIntoView({ block: 'nearest', behavior: 'instant' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } })()`)
       if (!p) throw new Error('não achei ' + seletor)
       for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, x: p.x, y: p.y, button: 'left', clickCount: 1 })
       await espera(120)

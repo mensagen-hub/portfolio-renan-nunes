@@ -16,7 +16,7 @@ try {
   }
   // 2. com movimento reduzido, para a foto pegar o estado final de cada seção
   await pg.midia({ 'prefers-reduced-motion': 'reduce' })
-  const SECOES = [...Array(8).keys()].map(i => [`projeto-${i + 1}`, `.proj:nth-of-type(${i + 1})`]).concat([['indice', '#indice'], ['sobre', '#sobre'], ['contato', '#contato']])
+  const SECOES = [...Array(8).keys()].map(i => [`projeto-${i + 1}`, `.selecao .cena:nth-of-type(${i + 1})`]).concat([['indice', '#indice'], ['sobre', '#sobre'], ['contato', '#contato']])
   for (const [w, h] of [[1440, 900], [390, 844], [768, 1024], [1024, 768], [1920, 1080]]) {
     await pg.tamanho(w, h); await pg.vai(srv.url); await pg.carregaImagens()
     // cada seção da home, uma tela por vez

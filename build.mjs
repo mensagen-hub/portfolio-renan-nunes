@@ -10,6 +10,8 @@ const SITE = (process.env.SITE_URL || '').replace(/\/$/, '')   // endereço púb
 const IDX = process.env.LOCAL ? 'index.html' : ''              // prévia por file:// precisa do arquivo explícito. Não publique essa versão.
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const pad = n => String(n).padStart(2, '0')
+// título palavra a palavra: cada palavra fica numa máscara e sobe na entrada (assets/site.css). O texto lido e copiado não muda.
+const pal = (txt, i0 = 0) => String(txt).split(' ').map((w, i) => `<span class="pl"><span style="--i:${i0 + i}">${esc(w)}</span></span>`).join(' ')
 const m = (c, f) => `media/${c.slug}/${f}`
 // versão no endereço do CSS/JS: HTML novo nunca encontra folha antiga no cache do visitante
 const ver = f => `${f}?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8)}`
@@ -124,8 +126,8 @@ const topo = (b, noCase, semContato) => `<a class="pula" href="#conteudo">Pular 
 </header>`
 
 const contato = (b, noCase) => `<section class="contato" id="contato" aria-labelledby="contato-t">
-  <h2 id="contato-t">Vamos tirar uma ideia <em>do papel?</em></h2>
-  <ul class="contato__lista">
+  <h2 id="contato-t" data-ve>${pal('Vamos tirar uma ideia')} <em>${pal('do papel?', 4)}</em></h2>
+  <ul class="contato__lista" data-ve>
     <li><span class="rot">E-mail</span><a href="mailto:${P.email}">${P.email}</a><button class="copia" type="button" data-copia="${P.email}">${ico('copia')}<span data-copia-txt>Copiar</span></button></li>
     <li><span class="rot">WhatsApp</span><a href="https://wa.me/${P.whatsapp}" target="_blank" rel="noopener">${P.whatsappTexto}${ico('fora')}<span class="sr"> (abre em nova aba)</span></a></li>
     <li><span class="rot">LinkedIn</span><a href="${P.linkedin}" target="_blank" rel="noopener">Perfil no LinkedIn${ico('fora')}<span class="sr"> (abre em nova aba)</span></a></li>
@@ -168,25 +170,25 @@ function projeto(s, i) {
   if (s.comp === 'cine') midia = `<div class="proj__fundo">${c.loop ? loop('') : img(principal, '', rotulo)}</div>`
   else if (s.comp === 'compara') midia = `<div class="proj__pecas">${comparador('', c, c.compara[0][0], c.compara[0][1])}</div>`
   else midia = `<div class="proj__pecas">${s.filme && c.loop ? loop('proj__peca proj__peca--0') : img(principal, 'proj__peca proj__peca--0', rotulo)}${(s.pecas || []).map((f, k) => img(f, `proj__peca proj__peca--${k + 1}`)).join('')}</div>`
-  return `<article class="proj proj--${s.comp}${i % 2 ? ' proj--par' : ''}" id="${c.slug}" style="--cor:${c.cor};--tinta:${tintaDe(c)}${c.barras ? `;--barras:${c.barras}` : ''}" data-proj>
+  return `<div class="cena" id="${c.slug}"><article class="proj proj--${s.comp}${i % 2 ? ' proj--par' : ''}" style="--cor:${c.cor};--tinta:${tintaDe(c)}${c.barras ? `;--barras:${c.barras}` : ''}" data-proj>
   <p class="proj__meta"><span class="num">${pad(i + 1)} / ${pad(sel.length)}</span><b>${esc(c.cliente)}</b><span>${esc(c.formato)}</span></p>
   ${midia}
   <div class="proj__texto">
-    <h2><a href="${href}">${esc(s.curto || c.titulo)}</a></h2>
+    <h2><a href="${href}">${pal(s.curto || c.titulo)}</a></h2>
     <p class="proj__frase">${esc(c.frase)}</p>
     ${s.selo ? `<p class="proj__selo">${esc(s.selo)}</p>` : ''}
-    ${c.papel ? `<p class="proj__papel"><span class="rot">Meu papel</span> ${esc(c.papel)}</p>` : ''}
-    <span class="botao" aria-hidden="true">Ver o case${c.filmes?.length ? ' e os filmes' : ''}${ico('seta')}</span>
+    <div class="proj__pe">${c.papel ? `<p class="proj__papel"><span class="rot">Meu papel</span> ${esc(c.papel)}</p>` : ''}
+    <span class="botao" aria-hidden="true">Ver o case${c.filmes?.length ? ' e os filmes' : ''}${ico('seta')}</span></div>
   </div>
-</article>`
+</article></div>`
 }
 
 function itemIndice(c, n) {
   const capa = mini(c), d = probe(capa), loop = c.loop ? m(c, c.loop + '-sm.mp4') : ''
   const busca = semAcento([c.cliente, c.titulo, c.formato, c.frase || '', c.ideia.slice(0, 160)].join(' '))
-  return `<li data-tags="${tags(c)}" data-busca="${esc(busca)}"><a href="trabalhos/${c.slug}/${IDX}" style="--cor:${c.cor}"${loop && existsSync(loop) ? ` data-previa="${loop}"` : ''}>
+  return `<li data-tags="${tags(c)}" data-busca="${esc(busca)}" style="--k:${(n - 1) % 12}"><a href="trabalhos/${c.slug}/${IDX}" style="--cor:${c.cor}"${loop && existsSync(loop) ? ` data-previa="${loop}"` : ''}>
     <span class="it__img"><img src="${capa}" width="${d.w}" height="${d.h}" alt="" loading="lazy" decoding="async"></span>
-    <span class="num it__n">${pad(n)}</span><strong>${esc(c.cliente)}</strong><em>${esc(c.titulo)}</em><span class="it__fmt">${esc(c.formato)}${status(c) ? ` · <b>${status(c)}</b>` : ''}</span></a></li>`
+    <strong>${esc(c.cliente)}</strong><span class="num it__n">${pad(n)}</span><em>${esc(c.titulo)}</em><span class="it__fmt">${esc(c.formato)}${status(c) ? ` · <b>${status(c)}</b>` : ''}</span></a></li>`
 }
 
 function home() {
@@ -198,45 +200,49 @@ function home() {
   ;[A.v, A.sm, A.vert, A.poster, A.posterV].forEach(checa)
   const ogHome = deriva(A.poster, 'media/abertura/og.jpg', 'scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630', 3)
 
-  const hero = `<section class="abre" data-abre>
+  const hero = `<div class="cena"><section class="abre" data-abre>
   <div class="abre__filme">
     <picture><source media="(max-aspect-ratio: 16/25)" srcset="${A.posterV}"><img class="abre__poster" src="${A.poster}"${dim(A.poster)} alt="" fetchpriority="high" decoding="async"></picture>
     <video class="abre__video" muted loop playsinline preload="none" data-src="${A.v}" data-src-sm="${A.sm}" data-src-v="${A.vert}" data-cortes="${esc(JSON.stringify(A.cortes))}" aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="abre__texto">
-    <h1>${esc(P.nome)}</h1>
+    <h1>${pal(P.nome)}</h1>
     <p class="abre__funcao">${esc(P.funcao)}.</p>
     <p class="abre__linha">${esc(P.linha)}</p>
     <p class="abre__acoes"><a class="botao botao--cheio" href="#projetos">Ver projetos${ico('baixo')}</a><a class="elo" href="#indice">Índice dos ${todos.length} projetos</a></p>
   </div>
   <p class="abre__barra"><a class="abre__corte" href="${A.cortes[0].href}" data-corte><span class="sr">No vídeo agora: </span><span data-corte-txt>${esc(A.cortes[0].rotulo)}</span></a><button class="abre__pausa" type="button" data-pausa hidden>${ico('pausa')}${ico('play')}<span class="sr" data-pausa-txt>Pausar o vídeo da abertura</span></button></p>
-</section>`
+</section></div>`
 
+  const marcas = P.marcas.split(/, | e /), meio = Math.ceil(marcas.length / 2)
   const selecaoHtml = `<section class="selecao" id="projetos" aria-label="Projetos selecionados">${sel.map(projeto).join('\n')}
-  <p class="selecao__fim"><a class="botao botao--cheio" href="#indice">Ver os ${todos.length} projetos${ico('baixo')}</a></p>
+  <a class="faixa" href="#indice" data-faixa>
+    ${[marcas.slice(0, meio), marcas.slice(meio)].map(l => `<span class="faixa__linha" aria-hidden="true">${l.map(x => `<span>${esc(x)}</span>`).join('<i>·</i>')}</span>`).join('')}
+    <span class="faixa__pe"><span class="botao botao--cheio">Ver os ${todos.length} projetos${ico('baixo')}</span></span>
+  </a>
 </section>`
 
   const indice = `<section class="indice" id="indice" aria-labelledby="indice-t">
-  <div class="indice__topo"><h2 id="indice-t">Índice</h2><p class="indice__conta num" aria-live="polite"><span data-conta>${todos.length}</span> de ${todos.length} projetos</p></div>
+  <div class="indice__topo" data-ve><h2 id="indice-t">${pal('Índice')}</h2><p class="indice__conta num" aria-live="polite"><span data-conta>${todos.length}</span> de ${todos.length} projetos</p></div>
   <form class="indice__ctrl" role="search" data-ctrl hidden>
     <label class="busca">${ico('busca')}<span class="sr">Buscar por marca, campanha ou palavra-chave</span><input type="search" name="q" placeholder="Marca ou campanha" autocomplete="off" enterkeyhint="search"></label>
     <div class="filtros" role="group" aria-label="Filtrar por tipo de trabalho"><button class="filtro" type="button" aria-pressed="true" data-f="">Todos <span class="num">${todos.length}</span></button>${CATS.map(([k, n, , q]) => `<button class="filtro" type="button" aria-pressed="false" data-f="${k}">${n} <span class="num">${q}</span></button>`).join('')}</div>
     <div class="vista" role="group" aria-label="Modo de exibição"><button type="button" aria-pressed="true" data-v="grade">${ico('grade')}<span>Grade</span></button><button type="button" aria-pressed="false" data-v="lista">${ico('lista')}<span>Lista</span></button></div>
     <button class="limpa elo" type="button" data-limpa hidden>Limpar filtros${ico('fecha')}</button>
   </form>
-  <ol class="indice__itens" data-itens data-vista="grade">${todos.map((c, i) => itemIndice(c, i + 1)).join('')}</ol>
+  <ol class="indice__itens" data-itens data-vista="grade" data-ve>${todos.map((c, i) => itemIndice(c, i + 1)).join('')}</ol>
   <p class="indice__vazio" data-vazio hidden>Nenhum projeto com esse filtro. <button class="elo" type="button" data-limpa>Limpar filtros</button></p>
 </section>`
 
   const sobre = `<section class="sobre" id="sobre" aria-labelledby="sobre-t">
-  <h2 class="sobre__lema" id="sobre-t">${esc(P.assinatura[0])} <em>${esc(P.assinatura[1])}</em></h2>
+  <h2 class="sobre__lema" id="sobre-t" data-ve>${pal(P.assinatura[0])} <em>${pal(P.assinatura[1], 4)}</em></h2>
   <div class="sobre__grade">
-    <figure class="sobre__foto"><img src="media/sobre/retrato.webp" alt="Retrato de ${esc(P.nome)}" loading="lazy" decoding="async" width="747" height="751"></figure>
-    <div class="sobre__bio">${P.bio.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-    <div class="sobre__col"><h3>Trajetória</h3><ol class="trilha">${P.trajetoria.map(([onde, oque]) => `<li><b>${esc(onde)}</b>${oque ? `<span>${esc(oque)}</span>` : ''}</li>`).join('')}</ol></div>
-    <div class="sobre__col"><h3>Reconhecimentos</h3><ul class="premios">${P.premios.map(([premio, feito, proj, slug]) => `<li>${slug ? `<a href="trabalhos/${slug}/${IDX}">` : '<span>'}<b>${esc(feito)}</b><span>${esc(premio)}${proj ? ` · ${esc(proj)}` : ''}</span>${slug ? `${ico('seta')}</a>` : '</span>'}</li>`).join('')}</ul></div>
-    <div class="sobre__col"><h3>O que eu faço</h3><ul class="faz">${P.competencias.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <p class="sobre__marcas"><span class="rot">Marcas</span> ${esc(P.marcas)}.</p>
+    <figure class="sobre__foto" data-ve><img src="media/sobre/retrato.webp" alt="Retrato de ${esc(P.nome)}" loading="lazy" decoding="async" width="747" height="751"></figure>
+    <div class="sobre__bio" data-surge>${P.bio.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+    <div class="sobre__col" data-surge><h3>Trajetória</h3><ol class="trilha">${P.trajetoria.map(([onde, oque]) => `<li><b>${esc(onde)}</b>${oque ? `<span>${esc(oque)}</span>` : ''}</li>`).join('')}</ol></div>
+    <div class="sobre__col" data-surge><h3>Reconhecimentos</h3><ul class="premios">${P.premios.map(([premio, feito, proj, slug]) => `<li>${slug ? `<a href="trabalhos/${slug}/${IDX}">` : '<span>'}<b>${esc(feito)}</b><span>${esc(premio)}${proj ? ` · ${esc(proj)}` : ''}</span>${slug ? `${ico('seta')}</a>` : '</span>'}</li>`).join('')}</ul></div>
+    <div class="sobre__col" data-surge><h3>O que eu faço</h3><ul class="faz">${P.competencias.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <p class="sobre__marcas" data-surge><span class="rot">Marcas</span> ${esc(P.marcas)}.</p>
   </div>
 </section>`
 
@@ -288,7 +294,7 @@ function pagina(c, i) {
   const kv = !!c.capaTexto
   const topoCase = `<section class="case-topo${kv ? ' case-topo--kv' : ''}">
   <div class="case-topo__midia">${c.loop && !c.capaLimpa ? video(b, m(c, c.loop + '.mp4'), 'case-topo__video', capa) : `<img class="case-topo__video" src="${b}${capa}"${dim(capa)} fetchpriority="high" decoding="async" alt="${kv ? esc(c.cliente + ': ' + c.titulo) : ''}">`}</div>
-  <div class="case-topo__texto"><h1>${esc(c.titulo)}</h1><p class="case-topo__meta"><b>${esc(c.cliente)}</b><span>${esc(c.formato)}</span>${st ? `<span class="selo">${st}</span>` : ''}</p></div>
+  <div class="case-topo__texto"><h1>${pal(c.titulo)}</h1><p class="case-topo__meta"><b>${esc(c.cliente)}</b><span>${esc(c.formato)}</span>${st ? `<span class="selo">${st}</span>` : ''}</p></div>
 </section>`
   const parte = (rot, txt, cls = '') => txt ? `<div class="case-parte"><h2 class="rot">${rot}</h2><p${cls ? ` class="${cls}"` : ''}>${esc(txt)}</p></div>` : ''
   const texto = `<section class="case-texto">
@@ -304,7 +310,7 @@ function pagina(c, i) {
     <a class="vizinhos__todos" href="${casa(b)}#indice">${ico('grade')}<span>Todos os projetos</span></a>
     <a href="${b}trabalhos/${prox.slug}/${IDX}" rel="next" data-tecla="ArrowRight"><span><small>Próximo</small>${esc(prox.cliente)}</span>${ico('seta')}</a>
   </nav>`
-  const seguinte = `<a class="proximo" href="${b}trabalhos/${prox.slug}/${IDX}" style="--cor:${fundoDe(prox)};--tinta:${tintaDe(prox)}"><span class="proximo__txt"><span class="rot">Próximo projeto</span><strong>${esc(prox.titulo)}</strong><em>${esc(prox.cliente)}</em></span><img src="${b}${mini(prox)}"${dim(mini(prox))} alt="" loading="lazy" decoding="async"></a>`
+  const seguinte = `<a class="proximo" data-ve href="${b}trabalhos/${prox.slug}/${IDX}" style="--cor:${fundoDe(prox)};--tinta:${tintaDe(prox)}"><span class="proximo__txt"><span class="rot">Próximo projeto</span><strong>${pal(prox.titulo)}</strong><em>${esc(prox.cliente)}</em></span><img src="${b}${mini(prox)}"${dim(mini(prox))} alt="" loading="lazy" decoding="async"></a>`
   const desc = (c.frase ? c.frase + ' ' : '') + c.ideia
   const html = head(b, { titulo: `${c.cliente}: ${c.titulo} | ${P.nome}`, desc: desc.length > 158 ? desc.slice(0, 157).replace(/\s+\S*$/, '') + '…' : desc, img: og(c), url: `trabalhos/${c.slug}/`,
     dados: { '@type': 'CreativeWork', name: `${c.cliente}: ${c.titulo}`, headline: c.titulo, description: c.ideia, genre: c.formato, inLanguage: 'pt-BR', image: SITE ? `${SITE}/${m(c, 'og.jpg')}` : undefined, url: SITE ? `${SITE}/trabalhos/${c.slug}/` : undefined,

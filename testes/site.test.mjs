@@ -17,7 +17,7 @@ const certo = (v, msg) => { if (!v) throw new Error(msg) }
 const teste = async (nome, fn) => { try { await fn(); certos++; console.log('  ok   ' + nome) } catch (e) { falhou.push(nome); console.log('  FALHA ' + nome + '\n        ' + String(e.message).split('\n')[0]) } }
 
 console.log('Arquivos gerados')
-await teste(`47 páginas de case e a home existem`, () => igual(slugs.length, 47, 'cases'))
+await teste(`46 páginas de case e a home existem`, () => igual(slugs.length, 46, 'cases'))
 await teste('todo link, imagem, vídeo e folha de estilo interna aponta para um arquivo que existe', () => {
   const quebrados = []
   for (const [p, h] of Object.entries(html)) for (const [, attr, alvo] of h.matchAll(/\s(href|src|poster|srcset|data-loop|data-loop-sm|data-src|data-src-sm|data-src-v|data-play|data-previa)="([^"]+)"/g)) {
@@ -44,8 +44,8 @@ await teste('títulos e descrições únicos, canonical, imagem de compartilhame
     JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])
   }
 })
-await teste('sitemap.xml lista as 48 páginas e robots.txt aponta para ele', () => {
-  igual((readFileSync(join(RAIZ, 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length, 48, 'URLs no sitemap')
+await teste('sitemap.xml lista todas as páginas e robots.txt aponta para ele', () => {
+  igual((readFileSync(join(RAIZ, 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length, slugs.length + 1, 'URLs no sitemap')
   certo(/Sitemap: https:\/\//.test(readFileSync(join(RAIZ, 'robots.txt'), 'utf8')), 'robots.txt sem Sitemap')
 })
 await teste('toda imagem tem alt e dimensões; nenhum travessão nos textos do site', () => {
@@ -88,8 +88,8 @@ try {
   })
 
   console.log('Índice')
-  await teste('lista os 47 projetos e cada filtro mostra a quantidade que anuncia', async () => {
-    igual(await visiveis(), 47, 'itens'); igual(await conta(), 47, 'contador')
+  await teste('lista os 46 projetos e cada filtro mostra a quantidade que anuncia', async () => {
+    igual(await visiveis(), 46, 'itens'); igual(await conta(), 46, 'contador')
     for (const f of await pg.js(`[...document.querySelectorAll('[data-f]')].map(b => [b.dataset.f, +b.querySelector('.num').textContent])`)) {
       await pg.clica(`[data-f="${f[0]}"]`); await pg.espera(500)
       igual(await visiveis(), f[1], `filtro ${f[0] || 'todos'}`); certo(f[1] > 0, `filtro vazio: ${f[0]}`)
@@ -102,10 +102,10 @@ try {
       certo(await visiveis() >= min, `nada para "${q}"`); igual(await conta(), await visiveis(), 'contador')
     }
   })
-  await teste('busca sem resultado mostra o aviso, e "Limpar filtros" devolve os 47', async () => {
+  await teste('busca sem resultado mostra o aviso, e "Limpar filtros" devolve os 46', async () => {
     await pg.js(`(i => { i.value = 'zzzz'; i.dispatchEvent(new Event('input', { bubbles: true })) })(document.querySelector('[data-ctrl] input'))`)
     igual(await visiveis(), 0, 'itens'); certo(await pg.js(`!document.querySelector('[data-vazio]').hidden`), 'aviso de vazio escondido')
-    await pg.clica('[data-vazio] [data-limpa]'); await pg.espera(500); igual(await visiveis(), 47, 'após limpar')
+    await pg.clica('[data-vazio] [data-limpa]'); await pg.espera(500); igual(await visiveis(), 46, 'após limpar')
   })
   await teste('alterna entre grade e lista e guarda o estado no endereço', async () => {
     await pg.clica('[data-v="lista"]'); await pg.espera(500)
@@ -151,7 +151,7 @@ try {
   })
 
   console.log('Páginas de case')
-  await teste('as 47 páginas abrem com h1, sem erro de JavaScript e sem requisição quebrada', async () => {
+  await teste('as 46 páginas abrem com h1, sem erro de JavaScript e sem requisição quebrada', async () => {
     const ruins = []
     for (const s of slugs) {
       pg.limpa(); await pg.vai(`${U}trabalhos/${s}/`, { ocioso: 120 })
@@ -159,10 +159,10 @@ try {
     }
     certo(!ruins.length, `${ruins.length} com problema, ex.: ${ruins.slice(0, 2).join(' | ')}`)
   })
-  await teste('anterior e próximo percorrem os 47 em círculo, sem repetir nem pular', async () => {
+  await teste('anterior e próximo percorrem os 46 em círculo, sem repetir nem pular', async () => {
     const vistos = new Set(); let s = 'roku'
-    for (let i = 0; i < 47; i++) { vistos.add(s); s = html[`trabalhos/${s}/index.html`].match(/href="\.\.\/\.\.\/trabalhos\/([^/]+)\/" rel="next"/)[1] }
-    igual(vistos.size, 47, 'cases alcançados pelo "próximo"'); igual(s, 'roku', 'fecha o círculo')
+    for (let i = 0; i < 46; i++) { vistos.add(s); s = html[`trabalhos/${s}/index.html`].match(/href="\.\.\/\.\.\/trabalhos\/([^/]+)\/" rel="next"/)[1] }
+    igual(vistos.size, 46, 'cases alcançados pelo "próximo"'); igual(s, 'roku', 'fecha o círculo')
   })
   await teste('próximo por clique, anterior pela seta do teclado e o botão voltar do navegador', async () => {
     await pg.vai(`${U}trabalhos/roku/`); await pg.clica('.vizinhos [rel="next"]'); await pg.espera(900)
@@ -228,6 +228,22 @@ try {
     certo(!cortes.length, cortes.join(' | '))
   })
 
+  await teste('pilha: o projeto fica parado enquanto o seguinte o cobre, e a âncora de cada projeto cai no topo', async () => {
+    await pg.tamanho(1440, 900); await pg.vai(U, { ocioso: 400 })
+    const r = await pg.js(`(async () => {
+      const cena = document.getElementById('roku'), art = cena.firstElementChild, y0 = cena.getBoundingClientRect().top + scrollY
+      scrollTo({ top: y0 + 450, behavior: 'instant' }); await new Promise(r => setTimeout(r, 300))
+      const parado = Math.round(art.getBoundingClientRect().top), prox = Math.round(document.getElementById('thinkseg-maio-amarelo').firstElementChild.getBoundingClientRect().top), c = +art.style.getPropertyValue('--c')
+      const tops = []
+      const parou = async () => { let a = -1; while (a !== scrollY) { a = scrollY; await new Promise(r => setTimeout(r, 250)) } }  // a rolagem suave acabou
+      for (const id of ['embracon-cafu', 'roku', 'giraffas']) { location.hash = id; await new Promise(r => setTimeout(r, 200)); await parou(); tops.push(Math.round(document.getElementById(id).firstElementChild.getBoundingClientRect().top)) }
+      return { parado, prox, c, tops }
+    })()`)
+    certo(Math.abs(r.parado) < 30, 'o projeto não ficou parado: ' + r.parado); igual(r.prox, 450, 'o seguinte devia estar cobrindo'); certo(r.c > .4 && r.c < .6, 'progresso da cobertura: ' + r.c)
+    certo(r.tops.every(t => Math.abs(t) < 4), 'âncoras fora do topo: ' + r.tops.join())
+    await pg.vai(U, { ocioso: 300 })
+  })
+
   console.log('Movimento reduzido e sem JavaScript')
   await teste('com movimento reduzido nada toca sozinho e todo o conteúdo está visível', async () => {
     await pg.tamanho(1440, 900); await pg.midia({ 'prefers-reduced-motion': 'reduce' }); await pg.vai(U, { ocioso: 900 })
@@ -241,7 +257,10 @@ try {
       await pg.tamanho(w, h); await pg.vai(U + c, { ocioso: 300 })
       await pg.js(`(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * .8) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 90)) } })()`)
       await pg.espera(1700)
-      const presos = await pg.js(`[...document.querySelectorAll('.proj__texto > *, .proj__peca, [data-surge], .b-grid > .amplia')].filter(e => getComputedStyle(e).opacity !== '1').length + [...document.querySelectorAll('.proj--meia .proj__pecas')].filter(e => getComputedStyle(e).clipPath !== 'inset(0px)').length`)
+      const presos = await pg.js(`[...document.querySelectorAll('.proj__texto > *, .proj__peca, [data-surge], .b-grid > .amplia, [data-itens] li:not([hidden]), .contato__lista li')].filter(e => getComputedStyle(e).opacity !== '1').length
+        + [...document.querySelectorAll('.proj--meia .proj__pecas, .compara, .sobre__foto')].filter(e => getComputedStyle(e).clipPath !== 'inset(0px)').length
+        + [...document.querySelectorAll('.proj--cor .proj__peca, .proj--trio .proj__peca')].filter(e => !['none', 'inset(-64px)'].includes(getComputedStyle(e).clipPath)).length
+        + [...document.querySelectorAll('.pl > span')].filter(e => !['none', 'matrix(1, 0, 0, 1, 0, 0)'].includes(getComputedStyle(e).transform)).length`)
       igual(presos, 0, `${w}px ${c || 'home'}: blocos que ficaram escondidos`)
     }
     await pg.tamanho(1440, 900)
@@ -250,7 +269,7 @@ try {
     await pg.cdp('Emulation.setScriptExecutionDisabled', { value: true }); await pg.vai(U, { ocioso: 300 })
     await pg.cdp('Emulation.setScriptExecutionDisabled', { value: false })
     const r = await pg.js(`({ links: document.querySelectorAll('[data-itens] a').length, escondidos: [...document.querySelectorAll('.proj__texto > *, h1, .sobre__bio')].filter(e => getComputedStyle(e).opacity !== '1').length, ctrl: document.querySelector('[data-ctrl]').hidden })`)
-    igual(r.links, 47, 'links do índice'); igual(r.escondidos, 0, 'blocos invisíveis'); certo(r.ctrl, 'controles do índice aparecem sem função')
+    igual(r.links, 46, 'links do índice'); igual(r.escondidos, 0, 'blocos invisíveis'); certo(r.ctrl, 'controles do índice aparecem sem função')
   })
   await teste('nenhum erro de JavaScript ou de rede acumulado durante os testes', () => igual(pg.erros.length + pg.falhas.length, 0, [...pg.erros, ...pg.falhas].slice(0, 3).join(' | ')))
 } finally { await nav.fecha(); await srv.fecha() }

@@ -33,7 +33,6 @@ chilli-beans: Ano, função e ficha técnica
 vivo: Ano, função e ficha técnica
 sistenge: Ano, função e ficha técnica
 sistenge: Resultado da proposta
-forfun: Ano, função e ficha técnica
 certisign: Agência, ano, função e ficha técnica
 aiwa: Ano, função e ficha técnica
 deel: Agência e função

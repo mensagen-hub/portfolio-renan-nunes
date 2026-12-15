@@ -10,7 +10,12 @@ const toca = v => v.play().catch(() => {})  // autoplay negado pelo navegador n�
 {
   const topo = $('[data-topo]'), raiz = document.documentElement
   const primeira = $('.abre, .case-topo'), secoes = $$('[data-nav]').map(a => [a, document.getElementById(a.dataset.nav)]).filter(x => x[1])
-  const fundos = $$('.proj--cine .proj__fundo, [data-strip]')
+  const fundos = $$('[data-faixa], [data-strip]')
+  const cenas = $$('.cena').map(c => [c, c.firstElementChild])
+  const entre = v => Math.min(1, Math.max(0, v)).toFixed(3)
+  // altura de cada bloco da pilha: quem é mais alto que a tela só para quando a base aparece
+  const mede = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--h', e.target.offsetHeight + 'px')))
+  cenas.forEach(([, a]) => mede.observe(a))
   let antes = scrollY, marcado = false
   const passo = () => {
     marcado = false
@@ -23,8 +28,15 @@ const toca = v => v.play().catch(() => {})  // autoplay negado pelo navegador n�
     for (const [a] of secoes) a === atual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')
     if (!reduz) for (const f of fundos) {  // --p: quanto do bloco já passou pela tela (0 a 1)
       const r = f.getBoundingClientRect()
-      if (r.bottom > 0 && r.top < alto) f.style.setProperty('--p', Math.min(1, Math.max(0, (alto - r.top) / (alto + r.height))).toFixed(3))
+      if (r.bottom > 0 && r.top < alto) f.style.setProperty('--p', entre((alto - r.top) / (alto + r.height)))
     }
+    if (!reduz) for (const [c, a] of cenas) {  // --e: quanto o bloco já subiu até o topo; --c: quanto o bloco seguinte já o cobriu
+      const r = c.getBoundingClientRect()
+      if (r.top > alto * 1.2 || r.bottom < -alto * .2) continue
+      a.style.setProperty('--e', entre((alto - r.top) / alto))
+      a.style.setProperty('--c', entre((-r.top - (a.offsetHeight - alto)) / alto))
+    }
+    document.dispatchEvent(new Event('rolou'))
   }
   addEventListener('scroll', () => { if (!marcado) { marcado = true; requestAnimationFrame(passo) } }, { passive: true })
   addEventListener('resize', passo)
@@ -79,7 +91,7 @@ const toca = v => v.play().catch(() => {})  // autoplay negado pelo navegador n�
     const c = !reduz && el.matches('.proj--compara') && $('[data-compara]', el)   // aceno da régua: vai e volta uma vez
     if (c) { c.classList.add('dica'); c.style.setProperty('--x', '34%'); setTimeout(() => c.style.setProperty('--x', '50%'), 750); setTimeout(() => c.classList.remove('dica'), 1500) }
   }), { rootMargin: '0px 0px -14% 0px' })  // sem limiar de área: bloco mais alto que a tela também é revelado
-  $$('[data-proj], [data-surge]').forEach(el => visto.observe(el))
+  $$('[data-proj], [data-surge], [data-ve]').forEach(el => visto.observe(el))
 }
 
 // ---------- comparador ----------
@@ -230,4 +242,34 @@ document.addEventListener('keydown', e => {
     peca.style.viewTransitionName = 'capa'; marcada = peca
   })
   addEventListener('pageshow', limpa)  // voltou pelo histórico: a miniatura deixa de ser "capa"
+}
+
+// ---------- etiqueta que acompanha o mouse: diz o que o clique faz ----------
+if (!reduz && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const alvos = [['.botao, .elo, button:not(.filme__play), input:not([type="range"]), .topo, .abre__corte, .luz', ''], ['[data-compara]', 'Arraste'], ['[data-proj]', 'Ver case'], ['.indice__itens a', 'Abrir'],
+    ['.filme__play', 'Assistir'], ['a.amplia', 'Ampliar'], ['.proximo', 'Próximo case'], ['.faixa', 'Ver índice']]
+  const mira = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'mira', innerHTML: '<span></span>' }))
+  mira.setAttribute('aria-hidden', 'true')
+  const txt = mira.firstChild
+  let x = 0, y = 0, tx = 0, ty = 0, rodando = false, dentro = false
+  const anda = () => {
+    x += (tx - x) * .2; y += (ty - y) * .2
+    mira.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`
+    rodando = Math.abs(tx - x) + Math.abs(ty - y) > .3
+    if (rodando) requestAnimationFrame(anda)
+  }
+  const le = el => {
+    const r = el?.closest ? (alvos.find(([s]) => el.closest(s)) || [])[1] : ''
+    if (r) txt.textContent = r
+    mira.classList.toggle('on', !!r)
+  }
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return
+    if (!dentro) { x = e.clientX; y = e.clientY; dentro = true }  // primeira leitura: nasce onde o mouse está, sem atravessar a tela
+    tx = e.clientX; ty = e.clientY; le(e.target)
+    if (!rodando) { rodando = true; requestAnimationFrame(anda) }
+  }, { passive: true })
+  document.addEventListener('rolou', () => dentro && le(document.elementFromPoint(tx, ty)))  // a página andou sob o mouse parado
+  document.documentElement.addEventListener('pointerleave', () => { dentro = false; mira.classList.remove('on') })
+  addEventListener('pointerdown', () => mira.classList.remove('on'))
 }
