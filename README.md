@@ -39,7 +39,7 @@ Números, ordem e contagens são calculados. Nada é escrito à mão.
 - **Trabalho que não foi ao ar:** escreva `Proposta` no `formato`. O site mostra o selo no índice e no case.
 - **Regra editorial:** só afirmar o que está documentado. O que falta vai em `confirmar` e cai em `_producao/pendencias.txt`.
 - **Mídia com tarjas pretas dentro do arquivo:** campo `barras` no case (ver Thinkseg).
-- **Trocar o showreel:** substitua os cinco arquivos `showreel*` e ajuste o `showreel.json`. Sem o `.json`, o build volta para `hero.mp4`.
+- **Trocar o showreel:** edite a lista de planos em `_producao/abertura.py` (ordem, trecho e recorte de cada case) e rode os dois comandos do cabeçalho; ele refaz os cinco arquivos `showreel*` e o `showreel.json`. Sem o `.json`, o build volta para `hero.mp4`.
 
 ## Build
 ```
