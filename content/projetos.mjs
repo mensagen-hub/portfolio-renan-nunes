@@ -504,7 +504,7 @@ export const arquivo = [
       { t: 'grid', cols: 3, items: ['cd.webp', 'torre.webp', 'conversa.webp'], legenda: 'A operação: centro de distribuição, torre de controle e a conversa no pátio.' },
       { t: 'grid', cols: 3, items: ['lapis-mesa.webp', 'rolamento.webp', 'mochila.webp'], legenda: 'Do rolamento à mochila da escola: o que a logística entrega.' },
     ], ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'JSL']] },
-  { slug: 'banco-daycoval', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'Banco Daycoval', titulo: 'Invest, Relacionamento e DayPay', formato: 'Filmes · Digital', cor: '#0b2a5b', capa: 'relacionamento-kv.webp',
+  { slug: 'banco-daycoval', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'Banco Daycoval', titulo: 'Invest, Relacionamento e DayPay', formato: 'Filmes · Digital', cor: '#0b2a5b', capa: 'arvore.webp', foco: '0% 50%',  // foco: que parte da capa fica na miniatura 4:3 do índice (aqui, a sala e a frase inteira)
     ideia: 'Um banco de negócios falando de velocidade e relacionamento: o filme da TV que promete mundos e fundos, o institucional “Nosso negócio é fechar negócio” e as campanhas de Daycoval Invest, DayPay e Conta Global.',
     execucao: 'Três frentes. No Daycoval Invest, “Vai render mais do que você imagina”: comparações simples para mostrar o rendimento dos CDBs de longo prazo. No institucional, um filme sem grande produção que junta agilidade digital e atendimento de gente. Na Conta Global, “Pra todo mundo, pro mundo todo”, para quem viaja, estuda fora, compra lá fora ou guarda dólar.',
     papel: 'Direção de arte. Na Conta Global, toda a identidade visual da campanha.',
@@ -513,7 +513,7 @@ export const arquivo = [
       { t: 'full', src: 'arvore.webp', legenda: 'Daycoval Invest: vai render mais do que você imagina.' },
       { t: 'grid', cols: 2, items: ['render-sala.webp', 'render-terno.webp'] },
       { t: 'grid', cols: 2, items: ['foguete.webp', 'numeros.webp'], legenda: 'Os números do Daycoval não param de subir. Desempenho que começa com D.' },
-      { t: 'full', src: 'relacionamento-kv-2.webp', legenda: 'Relacionamento.' },
+      { t: 'grid', cols: 2, items: ['relacionamento-kv.webp', 'relacionamento-kv-2.webp'], legenda: 'Relacionamento.' },
       { t: 'full', src: 'conta-global-kv.webp', legenda: 'Conta Global: pra todo mundo, pro mundo todo.' },
       { t: 'full', src: 'daypay.webp' },
       { t: 'grid', cols: 3, items: ['barbie.webp', 'guardioes.webp', 'carnaval.webp'], legenda: 'Para os correspondentes: referências pop no lugar do folheto de banco.' },

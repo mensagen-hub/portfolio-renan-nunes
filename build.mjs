@@ -187,7 +187,7 @@ function projeto(s, i) {
 function itemIndice(c, n) {
   const capa = mini(c), d = probe(capa), loop = c.loop ? m(c, c.loop + '-sm.mp4') : ''
   const busca = semAcento([c.cliente, c.titulo, c.formato, c.frase || '', c.ideia.slice(0, 160)].join(' '))
-  return `<li data-tags="${tags(c)}" data-busca="${esc(busca)}" style="--k:${(n - 1) % 12}"><a href="trabalhos/${c.slug}/${IDX}" style="--cor:${c.cor}"${loop && existsSync(loop) ? ` data-previa="${loop}"` : ''}>
+  return `<li data-tags="${tags(c)}" data-busca="${esc(busca)}" style="--k:${(n - 1) % 12}"><a href="trabalhos/${c.slug}/${IDX}" style="--cor:${c.cor}${c.foco ? `;--foco:${c.foco}` : ''}"${loop && existsSync(loop) ? ` data-previa="${loop}"` : ''}>
     <span class="it__img"><img src="${capa}" width="${d.w}" height="${d.h}" alt="" loading="lazy" decoding="async"></span>
     <strong>${esc(c.cliente)}</strong><span class="num it__n">${pad(n)}</span><em>${esc(c.titulo)}</em><span class="it__fmt">${esc(c.formato)}${status(c) ? ` · <b>${status(c)}</b>` : ''}</span></a></li>`
 }
