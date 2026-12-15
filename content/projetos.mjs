@@ -60,6 +60,9 @@ export const selecao = [
   { slug: 'embracon-cafu', comp: 'meia', espelha: true, midia: 'varzea.webp', filme: true },
 ]
 
+// Índice: estes sobem para logo depois do case indicado. O resto segue a ordem de `destaques` e `arquivo`.
+export const sobem = { depoisDe: 'starbucks-dc', slugs: ['embracon-sonhar', 'sata', 'jsl', 'marba', 'banco-daycoval'] }
+
 // Abertura da home: cortes no movimento. Tempos batem com hero() em _producao/media.py.
 export const abertura = [
   { ate: 2.5, case: 'accor-rugby', rotulo: 'AccorHotels — Rugby' },
@@ -330,25 +333,6 @@ export const destaques = [
     ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Tele Sena'], ['Direção de arte', 'Renan Nunes']],
   },
   {
-    slug: 'embracon-querer-e-poder',
-    cliente: 'Embracon',
-    titulo: 'Querer é poder, sim',
-    formato: 'Campanha full mídia · Filme',
-    cor: '#c8102e', tinta: '#fff',
-    cena: 'leitura',
-    capa: 'capa.webp', loop: 'loop',
-    frase: 'A Embracon dá uma mãozinha para quem quer mudar.',
-    ideia: 'Durante a pandemia, muita gente quis mudar: para uma casa maior ou até para fora de São Paulo, atrás de outra vida no interior. A estratégia “Querer é poder, sim” colocava a Embracon dando uma mãozinha para as pessoas chegarem lá.',
-    execucao: 'Campanha full mídia, com TV Elemidia e internet, feita com orçamento enxuto: o balão do desejo (“Ah, como eu queria aquele carro…”), a mão da Embracon e a virada para “Poder, sim!”.',
-    papel: null, confirmar: ['Ano, função e ficha técnica'],
-    resultado: 'Mesmo com verba baixa, a campanha superou os resultados esperados.',
-    filmes: [{ id: 'filme', titulo: 'Querer é poder, sim · 15”', nota: null }],
-    blocos: [
-      { t: 'grid', cols: 3, items: ['queria.webp', 'carro.webp', 'capa.webp'] },
-    ],
-    ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Embracon']],
-  },
-  {
     slug: 'thinkseg-maio-amarelo', barras: 1.36,  // capa e loop vêm em 2,39:1 com tarjas pretas dentro do arquivo
     cliente: 'Thinkseg',
     titulo: 'Maio Amarelo',
@@ -539,6 +523,25 @@ export const arquivo = [
       { t: 'grid', cols: 3, items: ['mumia.webp', 'tartaruga.webp', 'cavernoso.webp'], legenda: 'Médico que não se atualiza? Complicaaaado, hein!' },
       { t: 'grid', cols: 2, items: ['cadeira.webp', 'martelo.webp'], legenda: 'Cadeira, martelo, Mevo: só não usa quem não conhece.' },
     ], ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Mevo']] },
+  {
+    slug: 'embracon-querer-e-poder',
+    cliente: 'Embracon',
+    titulo: 'Querer é poder, sim',
+    formato: 'Campanha full mídia · Filme',
+    cor: '#c8102e', tinta: '#fff',
+    cena: 'leitura',
+    capa: 'capa.webp', loop: 'loop',
+    frase: 'A Embracon dá uma mãozinha para quem quer mudar.',
+    ideia: 'Durante a pandemia, muita gente quis mudar: para uma casa maior ou até para fora de São Paulo, atrás de outra vida no interior. A estratégia “Querer é poder, sim” colocava a Embracon dando uma mãozinha para as pessoas chegarem lá.',
+    execucao: 'Campanha full mídia, com TV Elemidia e internet, feita com orçamento enxuto: o balão do desejo (“Ah, como eu queria aquele carro…”), a mão da Embracon e a virada para “Poder, sim!”.',
+    papel: null, confirmar: ['Ano, função e ficha técnica'],
+    resultado: 'Mesmo com verba baixa, a campanha superou os resultados esperados.',
+    filmes: [{ id: 'filme', titulo: 'Querer é poder, sim · 15”', nota: null }],
+    blocos: [
+      { t: 'grid', cols: 3, items: ['queria.webp', 'carro.webp', 'capa.webp'] },
+    ],
+    ficha: [['Agência', 'Tridente.ag'], ['Cliente', 'Embracon']],
+  },
   { slug: 'marba', capaTexto: true, capaLimpa: 'capa-limpa.webp', cliente: 'Marba', titulo: 'Mortadela defumada não é fake news', formato: 'Social · Motion', cor: '#1593c9', capa: 'capa.webp',
     ideia: 'Mortadela defumada parece boato. A Marba respondeu na linguagem da internet: glitch, TV de tubo e o carimbo “não é fake news”.',
     execucao: 'Quatro filmes curtos para redes, cada um com um gancho: o desmentido, a fome, a diferença explicada e as dicas do Marbachef.',

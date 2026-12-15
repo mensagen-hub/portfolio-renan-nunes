@@ -3244,6 +3244,31 @@
   "h": 406,
   "d": 0
  },
+ "media/embracon-sonhar/mini.jpg": {
+  "w": 720,
+  "h": 270,
+  "d": 0
+ },
+ "media/sata/mini.jpg": {
+  "w": 720,
+  "h": 406,
+  "d": 0
+ },
+ "media/jsl/mini.jpg": {
+  "w": 720,
+  "h": 402,
+  "d": 0
+ },
+ "media/marba/mini.jpg": {
+  "w": 720,
+  "h": 406,
+  "d": 0
+ },
+ "media/banco-daycoval/mini.jpg": {
+  "w": 720,
+  "h": 406,
+  "d": 0
+ },
  "media/thinkseg-maio-amarelo/mini.jpg": {
   "w": 720,
   "h": 298,
@@ -3284,11 +3309,6 @@
   "h": 720,
   "d": 0
  },
- "media/embracon-querer-e-poder/mini.jpg": {
-  "w": 720,
-  "h": 406,
-  "d": 0
- },
  "media/tele-sena-zeca/mini.jpg": {
   "w": 720,
   "h": 406,
@@ -3304,26 +3324,6 @@
   "h": 406,
   "d": 0
  },
- "media/embracon-sonhar/mini.jpg": {
-  "w": 720,
-  "h": 270,
-  "d": 0
- },
- "media/sata/mini.jpg": {
-  "w": 720,
-  "h": 406,
-  "d": 0
- },
- "media/jsl/mini.jpg": {
-  "w": 720,
-  "h": 402,
-  "d": 0
- },
- "media/banco-daycoval/mini.jpg": {
-  "w": 720,
-  "h": 406,
-  "d": 0
- },
  "media/daycoval-fgts/mini.jpg": {
   "w": 720,
   "h": 406,
@@ -3334,7 +3334,7 @@
   "h": 406,
   "d": 0
  },
- "media/marba/mini.jpg": {
+ "media/embracon-querer-e-poder/mini.jpg": {
   "w": 720,
   "h": 406,
   "d": 0

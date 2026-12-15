@@ -4,7 +4,7 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { pessoa as P, abertura, destaques, arquivo, selecao } from './content/projetos.mjs'
+import { pessoa as P, abertura, destaques, arquivo, selecao, sobem } from './content/projetos.mjs'
 
 const SITE = (process.env.SITE_URL || '').replace(/\/$/, '')   // endereço público, para canonical, sitemap e imagens de compartilhamento
 const IDX = process.env.LOCAL ? 'index.html' : ''              // prévia por file:// precisa do arquivo explícito. Não publique essa versão.
@@ -20,9 +20,9 @@ const CSS = ver('assets/site.css'), JS = ver('assets/site.js')
 // ---------- projetos: uma lista só, na ordem de navegação ----------
 const porSlug = Object.fromEntries([...destaques, ...arquivo].map(c => [c.slug, c]))
 const sel = selecao.map(s => { if (!porSlug[s.slug]) throw new Error(`selecao aponta para um case que não existe: ${s.slug}`); return { ...s, c: porSlug[s.slug] } })
-const naSelecao = new Set(selecao.map(s => s.slug))
-// seleção editorial primeiro, depois os outros destaques, depois o arquivo: é a ordem do índice e do anterior/próximo
-const todos = [...sel.map(s => s.c), ...destaques.filter(c => !naSelecao.has(c.slug)), ...arquivo]
+// seleção editorial primeiro (com os de `sobem` encaixados), depois os outros destaques, depois o arquivo: é a ordem do índice e do anterior/próximo
+const todos = [...new Set([...sel.flatMap(s => s.slug === sobem.depoisDe ? [s.c, ...sobem.slugs.map(x => porSlug[x])] : [s.c]), ...destaques, ...arquivo])]
+if (todos.includes(undefined) || todos.length !== Object.keys(porSlug).length) throw new Error('sobem aponta para um case que não existe')
 
 // ---------- mídia ----------
 const probeCache = existsSync('_producao/probe.json') ? JSON.parse(readFileSync('_producao/probe.json', 'utf8')) : {}
