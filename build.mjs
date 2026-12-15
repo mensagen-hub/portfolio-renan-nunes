@@ -38,7 +38,8 @@ const dim = p => { const d = probe(p); return d.w ? ` width="${d.w}" height="${d
 // imagens derivadas (miniatura do índice, imagem de compartilhamento): refeitas só quando a origem muda
 function deriva(origem, destino, filtro, q) {
   if (!existsSync(origem)) { console.warn('faltando', origem); return destino }
-  if (!existsSync(destino) || statSync(destino).mtimeMs < statSync(origem).mtimeMs) {
+  // mais velha que o conteúdo também conta: trocar a `capa` de um case por um arquivo antigo precisa refazer a miniatura
+  if (!existsSync(destino) || statSync(destino).mtimeMs < Math.max(statSync(origem).mtimeMs, statSync('content/projetos.mjs').mtimeMs)) {
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', origem, '-vf', filtro, '-frames:v', '1', '-q:v', String(q), destino])
     delete probeCache[destino]
   }

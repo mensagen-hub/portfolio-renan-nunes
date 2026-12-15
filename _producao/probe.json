@@ -3184,9 +3184,49 @@
   "h": 720,
   "d": null
  },
+ "media/forfun/mini.jpg": {
+  "w": 720,
+  "h": 720,
+  "d": 0
+ },
+ "media/epson-one-experience/real-carro.webp": {
+  "w": 1500,
+  "h": 1000,
+  "d": null
+ },
+ "media/epson-one-experience/render-carro.webp": {
+  "w": 1280,
+  "h": 720,
+  "d": null
+ },
+ "media/epson-one-experience/real-cinema.webp": {
+  "w": 1500,
+  "h": 1000,
+  "d": null
+ },
+ "media/epson-one-experience/render-cinema.webp": {
+  "w": 1280,
+  "h": 720,
+  "d": null
+ },
+ "media/monopoly/ia-mono-b.webp": {
+  "w": 2000,
+  "h": 1125,
+  "d": null
+ },
+ "media/abertura/showreel-poster.jpg": {
+  "w": 1920,
+  "h": 1080,
+  "d": 0
+ },
  "media/roku/mini.jpg": {
   "w": 720,
   "h": 406,
+  "d": 0
+ },
+ "media/thinkseg-maio-amarelo/mini.jpg": {
+  "w": 720,
+  "h": 298,
   "d": 0
  },
  "media/consorcio-vw/mini.jpg": {
@@ -3281,7 +3321,7 @@
  },
  "media/banco-daycoval/mini.jpg": {
   "w": 720,
-  "h": 720,
+  "h": 406,
   "d": 0
  },
  "media/daycoval-fgts/mini.jpg": {
@@ -3394,11 +3434,6 @@
   "h": 406,
   "d": 0
  },
- "media/forfun/mini.jpg": {
-  "w": 720,
-  "h": 720,
-  "d": 0
- },
  "media/certisign/mini.jpg": {
   "w": 720,
   "h": 406,
@@ -3412,41 +3447,6 @@
  "media/deel/mini.jpg": {
   "w": 720,
   "h": 406,
-  "d": 0
- },
- "media/epson-one-experience/real-carro.webp": {
-  "w": 1500,
-  "h": 1000,
-  "d": null
- },
- "media/epson-one-experience/render-carro.webp": {
-  "w": 1280,
-  "h": 720,
-  "d": null
- },
- "media/epson-one-experience/real-cinema.webp": {
-  "w": 1500,
-  "h": 1000,
-  "d": null
- },
- "media/epson-one-experience/render-cinema.webp": {
-  "w": 1280,
-  "h": 720,
-  "d": null
- },
- "media/monopoly/ia-mono-b.webp": {
-  "w": 2000,
-  "h": 1125,
-  "d": null
- },
- "media/thinkseg-maio-amarelo/mini.jpg": {
-  "w": 720,
-  "h": 298,
-  "d": 0
- },
- "media/abertura/showreel-poster.jpg": {
-  "w": 1920,
-  "h": 1080,
   "d": 0
  }
 }
