@@ -171,7 +171,7 @@ function projeto(s, i) {
   if (s.comp === 'cine') midia = `<div class="proj__fundo">${c.loop ? loop('') : img(principal, '', rotulo)}</div>`
   else if (s.comp === 'compara') midia = `<div class="proj__pecas">${comparador('', c, c.compara[0][0], c.compara[0][1])}</div>`
   else midia = `<div class="proj__pecas">${s.filme && c.loop ? loop('proj__peca proj__peca--0') : img(principal, 'proj__peca proj__peca--0', rotulo)}${(s.pecas || []).map((f, k) => img(f, `proj__peca proj__peca--${k + 1}`)).join('')}</div>`
-  return `<div class="cena" id="${c.slug}"><article class="proj proj--${s.comp}${i % 2 ? ' proj--par' : ''}" style="--cor:${c.cor};--tinta:${tintaDe(c)}${c.barras ? `;--barras:${c.barras}` : ''}" data-proj>
+  return `<div class="cena" id="${c.slug}"><article class="proj proj--${s.comp}${s.espelha ? ' proj--par' : ''}" style="--cor:${c.cor};--tinta:${tintaDe(c)}${c.barras ? `;--barras:${c.barras}` : ''}" data-proj>
   <p class="proj__meta"><span class="num">${pad(i + 1)} / ${pad(sel.length)}</span><b>${esc(c.cliente)}</b><span>${esc(c.formato)}</span></p>
   ${midia}
   <div class="proj__texto">

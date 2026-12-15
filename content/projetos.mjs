@@ -47,15 +47,16 @@ export const pessoa = {
 // comp: cine (filme em tela cheia) · cor (fundo na cor da campanha, uma peça em destaque) · meia (peça em 60% da tela, texto no resto)
 //       trio (três peças em composição assimétrica) · compara (render × evento, arrastável)
 // midia: imagem principal (sem `midia`, usa a capa). pecas: imagens de apoio. curto: título reduzido só para a home.
+// espelha: troca o lado de texto e peça em `cor` e `meia`, para dois blocos seguidos não repetirem o mesmo lado.
 export const selecao = [
-  { slug: 'roku', comp: 'cor', midia: 'roku-129.webp', pecas: ['roku-131.webp', 'roku-143.webp'] },
-  { slug: 'thinkseg-maio-amarelo', comp: 'cine', selo: 'Ouro no Maio Amarelo' },
   { slug: 'consorcio-vw', comp: 'meia', filme: true },
+  { slug: 'roku', comp: 'cor', midia: 'roku-129.webp', pecas: ['roku-131.webp', 'roku-143.webp'] },
+  { slug: 'eqi', comp: 'cine' },
   { slug: 'giraffas', comp: 'trio', midia: 'pescocar-kv.webp', pecas: ['e-o-bixo.webp', 'nem-big.webp'] },
-  { slug: 'accor-rugby', comp: 'cine', curto: 'Seleção Brasileira de Rugby' },
-  { slug: 'starbucks-dc', comp: 'cor', midia: 'trio.webp', pecas: ['batman.webp', 'flash.webp', 'superman.webp'] },
+  { slug: 'starbucks-dc', comp: 'cor', espelha: true, midia: 'trio.webp', pecas: ['batman.webp', 'flash.webp', 'superman.webp'] },
+  { slug: 'thinkseg-maio-amarelo', comp: 'cine', selo: 'Ouro no Maio Amarelo' },
   { slug: 'epson-one-experience', comp: 'compara', selo: '7 categorias no Prêmio Caio' },
-  { slug: 'embracon-cafu', comp: 'meia', midia: 'varzea.webp', filme: true },
+  { slug: 'embracon-cafu', comp: 'meia', espelha: true, midia: 'varzea.webp', filme: true },
 ]
 
 // Abertura da home: cortes no movimento. Tempos batem com hero() em _producao/media.py.

@@ -3,11 +3,11 @@ pessoal: Cargo na WMcCANN e na The Group (hoje aparecem sem função)
 pessoal: Anos de cada passagem da trajetória
 consorcio-vw: Ano, função e ficha técnica
 consorcio-vw: Autoria das peças de Instagram de 2026 (50 anos e Blue Friday)
+eqi: Ano, função e ficha técnica
+starbucks-dc: As duas imagens de copo em contexto (pasta STARBUCK/FLASH) são estudos recentes com IA? Estão marcadas como Simulação.
 accor-rugby: Agência, ano e minha função neste projeto
 accor-rugby: Ficha técnica completa
-starbucks-dc: As duas imagens de copo em contexto (pasta STARBUCK/FLASH) são estudos recentes com IA? Estão marcadas como Simulação.
 tele-sena-larissa: No myportfolio o texto diz que você liderou a equipe de criação e o conceito da campanha: ajustar o papel?
-eqi: Ano, função e ficha técnica
 tele-sena: Ficha técnica de Super Porquinho e do filme de Natal
 embracon-querer-e-poder: Ano, função e ficha técnica
 tele-sena-zeca: Ano, função e ficha técnica

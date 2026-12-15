@@ -82,8 +82,9 @@ try {
     igual(await pg.js(`document.querySelectorAll('.proj h2 a[href^="trabalhos/"]').length`), 8, 'links')
   })
   await teste('clicar na imagem de um projeto abre o case (a área visual inteira é link)', async () => {
+    const alvo = await pg.js(`document.querySelector('.proj .proj__peca--0').closest('.cena').id`)
     await pg.clica('.proj .proj__peca--0'); await pg.espera(900)
-    certo((await pg.js('location.pathname')).endsWith('/trabalhos/roku/'), 'não abriu o case: ' + await pg.js('location.pathname'))
+    certo((await pg.js('location.pathname')).endsWith(`/trabalhos/${alvo}/`), 'não abriu o case: ' + await pg.js('location.pathname'))
     await pg.vai(U, { ocioso: 600 })
   })
 
@@ -166,9 +167,9 @@ try {
   })
   await teste('próximo por clique, anterior pela seta do teclado e o botão voltar do navegador', async () => {
     await pg.vai(`${U}trabalhos/roku/`); await pg.clica('.vizinhos [rel="next"]'); await pg.espera(900)
-    certo((await pg.js('location.pathname')).endsWith('/thinkseg-maio-amarelo/'), 'próximo: ' + await pg.js('location.pathname'))
+    certo((await pg.js('location.pathname')).endsWith('/eqi/'), 'próximo: ' + await pg.js('location.pathname'))
     await pg.tecla('ArrowLeft'); await pg.espera(900); certo((await pg.js('location.pathname')).endsWith('/roku/'), 'seta esquerda: ' + await pg.js('location.pathname'))
-    await pg.js('history.back()'); await pg.espera(900); certo((await pg.js('location.pathname')).endsWith('/thinkseg-maio-amarelo/'), 'voltar: ' + await pg.js('location.pathname'))
+    await pg.js('history.back()'); await pg.espera(900); certo((await pg.js('location.pathname')).endsWith('/eqi/'), 'voltar: ' + await pg.js('location.pathname'))
   })
   await teste('o case leva de volta à seleção, ao índice e ao contato', async () => {
     const l = await pg.js(`[...document.querySelectorAll('.topo__nav a, .vizinhos__todos, .contato__volta a')].map(a => a.getAttribute('href'))`)
@@ -233,7 +234,7 @@ try {
     const r = await pg.js(`(async () => {
       const cena = document.getElementById('roku'), art = cena.firstElementChild, y0 = cena.getBoundingClientRect().top + scrollY
       scrollTo({ top: y0 + 450, behavior: 'instant' }); await new Promise(r => setTimeout(r, 300))
-      const parado = Math.round(art.getBoundingClientRect().top), prox = Math.round(document.getElementById('thinkseg-maio-amarelo').firstElementChild.getBoundingClientRect().top), c = +art.style.getPropertyValue('--c')
+      const parado = Math.round(art.getBoundingClientRect().top), prox = Math.round(document.getElementById('eqi').firstElementChild.getBoundingClientRect().top), c = +art.style.getPropertyValue('--c')
       const tops = []
       const parou = async () => { let a = -1; while (a !== scrollY) { a = scrollY; await new Promise(r => setTimeout(r, 250)) } }  // a rolagem suave acabou
       for (const id of ['embracon-cafu', 'roku', 'giraffas']) { location.hash = id; await new Promise(r => setTimeout(r, 200)); await parou(); tops.push(Math.round(document.getElementById(id).firstElementChild.getBoundingClientRect().top)) }
