@@ -155,9 +155,10 @@ IMAGES = [
     *[("monopoly", n, a(f"monopoly/{n}.png")) for n in ("2", "5", "6", "10", "11", "12", "13")],
     *[("sky-day", n, a(f"sky/{f}")) for n, f in (("kv", "KVSKYDAY-1.jpg"), ("tunel", "tunel-2.jpg"), ("palco", "vista-palco02.jpg"), ("lounge", "top.jpg"))],
     *[("decathlon", n, a(f"decatlon/{f}")) for n, f in (("kv-a", "KV_Decathlon_a.jpg"), ("kv-b", "KV_Decathlon_b.jpg"), ("caixa", "box.jpg"))],
-    *[("drogasil", n, a(f"drogasil/{f}")) for n, f in (("kv", "KV-FINAL.jpg"), ("capa-kv", "capa_Drogasil_1.jpg"), ("book", "Book.jpg"), ("social", "Facebook-Drogasil_2.jpg"))],
+    *[("drogasil", n, a(f"drogasil/{f}")) for n, f in (("kv", "KV-FINAL.jpg"), ("capa-kv", "capa_Drogasil_1.jpg"), ("social", "Facebook-Drogasil_2.jpg"))],
     *[("droga-raia", n, a(f"PORT/{f}")) for n, f in (("sazonal", "KV_Sazonal.jpg"), ("momento", "Momento-8.jpg"), ("health", "KV_Heath.jpg"),
         ("beauty", "KV_Beauty_Estações.jpg"), ("daycare", "KV_Daycare_Dia.jpg"), ("wobbler", "Wobller.png"))],
+    ("acucar-guarani", "livro-receitas", a("drogasil/Book.jpg")),  # no acervo está na pasta da Drogasil, mas é peça da Guarani
     *[("acucar-guarani", n, a(f"guarani/{f}")) for n, f in (("bike", "Novo_KV_2018_FILME.jpg"), ("amigas", "Novo_KV_2018_1-1 (1).jpg"),
         ("alimentar", "Novo_KV_2018_6.jpg"), ("amigos", "1-1.jpg"), ("dai", "DAI_É-1024x576.jpg"))],
     *[("accor-apenas-relaxe", n, a(f"accor/2/ACCOR-HOTELS-LAZER-{i}.jpg")) for n, i in (("assinatura", 2), ("leitura", 3), ("familia", 4),
